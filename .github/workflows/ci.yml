@@ -17,7 +17,7 @@ jobs:
           set -euo pipefail
           sha256sum -c MANIFEST.sha256
           sha256sum -c ADMITTED.sha256
-          echo "26b7892898da69e9693b75454063193372fcadfb676d7757eaf9e861d0f76642  README.md" | sha256sum -c -
+          echo "9239649e92446c37d0096a6b7bf7342c14dbae288ac213a965b8f7ce43d81f45  README.md" | sha256sum -c -
           test "$(wc -l < MANIFEST.sha256)" = "$(wc -l < ADMITTED.sha256)"
           total=$(find . -type f -not -path './.git/*' | wc -l)
           test $((total - 2)) -eq "$(wc -l < MANIFEST.sha256)"

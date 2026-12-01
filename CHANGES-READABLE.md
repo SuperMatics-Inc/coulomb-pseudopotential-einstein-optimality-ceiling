@@ -29,6 +29,12 @@ The README now gives the public Version 2 location, Section 8.2. Appendix H is t
 - At 2x, only pages 2 and 3 differ from the round 4 PDF; both changed pages were inspected. The other 26 page rasters match. The results-table and certificate-sketch links land on pages with their named headings. The email and ORCID links and the disclosure text are present.
 - Compared all 20 theorem-like environments against `origin/main`: 17 match after the documented normalization, and the other three match after the recorded corrections. No new statement correction. Manuscript and README disclosures match byte for byte. No figures, certificate data, or verifiers changed.
 
+## Round 6 review fixes
+
+- The README separates the seven common-cutoff counterexamples (three above and four below `mu*/lambda = 1/2`) from the Einstein-only reference brackets and the seven-coupling fixed-mask exclusion. Both the README and claims map distinguish `lem:realizable`'s necessary conditions from its sufficient exclusion test and retain the same-branch hypothesis on the competitor inequality.
+- Audited the README and claims map against the manuscript and supporting records. The README errata identify inherited count, normalization, formula, certificate-scope and evidence-label mismatches. The claims map distinguishes exact inputs from outward displays, restores the analytic hypotheses, and gives the public source locations separately from the candidate labels.
+- This round changes no theorem-like statement, manuscript or figure byte, PDF, verifier, certificate or historical release record. The three statement corrections below still apply. The epoch and public citation metadata are unchanged; the workflow README pin and the two checksum lists are refreshed for the documentation changes.
+
 ## Figures
 
 - `paper/figures/spectrum-comparison.pdf` shows how the Einstein line and the E1 two-line witness share the first moment in normalized squared frequency $u$. The exact masses and parameters come from Table `tab:cex` in `paper/main.tex`; the spectra are model inputs, not measured data.
