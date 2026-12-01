@@ -67,8 +67,8 @@ Table~\ref{tab:overview} separates the bounds, exact certificates and numerical 
 Finding & Conditions and result & Status; location\\
 \midrule
 Zero-repulsion ceiling & At fixed $(\lambda,M)$, every spectrum satisfies $\kb\Tlin\le C(\lambda)\sqrt M$ for any $\muS\ge0$ in this model. & \textsc{proved}; Appendix~\ref{sec:dom}\tabularnewline
-Three above half & Two-line onset exceeds Einstein's at the same $(\lambda,M,\muS,\omega_c)$ in the three cases $(\lambda,\muS,R^2)=(3,2,9/4),(2,3/2,4),(4,4,4)$. & \textsc{certified}; Appendix~\ref{sec:cert}\tabularnewline
-Four below half & Two-line onset exceeds Einstein's at the same $(\lambda,M,\muS,\omega_c)$ in the four cases of Table~\ref{tab:half}, at $\lambda=25.6,26,27,28$. The first ratio is $\muS/\lambda=61261/128000$. & \textsc{certified}; Appendix~\ref{sec:half}\tabularnewline
+Three above half & A rational two-line spectrum beats Einstein at the same $(\lambda,M,\muS,\omega_c)$ in each case. For $(\lambda,\muS,R^2)$: E1 $(3,2,9/4)$; E2 $(2,3/2,4)$; E3 $(4,4,4)$. & \textsc{certified}; Appendix~\ref{sec:cert}\tabularnewline
+Four below half & A rational two-line spectrum beats Einstein at the same $(\lambda,M,\muS,\omega_c)$ in each case. The $(\lambda,\muS,R^2)$ triples are $(25.6,12.2522,11.3)$, $(26,12.48,10.6)$, $(27,13.09,12.6)$ and $(28,13.692,12.4)$. The first ratio is $\muS/\lambda=61261/128000$. & \textsc{certified}; Appendix~\ref{sec:half}\tabularnewline
 Fixed-$k=1$ audit & The Einstein crossings are unrealizable for any common $R>0$ at $\muS/\lambda=1/2$. The certificate covers $\lambda\in\{10,20,25,35,50,65,152\}$ only. & \textsc{certified}; Appendix~\ref{sec:half:proof}\tabularnewline
 Small repulsion & At fixed $(\lambda,M)$ with $\lambda\in[3/10,3]$, $0\le\muS/\lambda\le1/64$ and any common $R\ge0$, Einstein maximizes over all spectra. It wins strictly off a mask jump; a tie is possible at a jump. & \textsc{certified}; Appendix~\ref{sec:half:proof}\tabularnewline
 Threshold boundary & Floating-point phase scan in the two-line family on a grid of couplings and cutoff ratios. & \textsc{numerical}; Appendix~\ref{sec:half}\tabularnewline
@@ -116,7 +116,7 @@ $10.326$ and $9.055$ percent. Every row has $\muS/\lambda<1/2$.
 
 \clearpage
 \subsection*{What the witnesses show}
-Figure~\ref{fig:spectrum} shows how the E1 mixture can put nearly all its mass at low frequency and use a small high-frequency contribution to keep the same second spectral moment as Einstein. Figure~\ref{fig:gains} compares the certified minimum onset gains. Each bar compares two spectra at the same parameters; differences between bars are not a controlled comparison across couplings or cutoffs.
+Figure~\ref{fig:spectrum} shows how the E1 mixture puts nearly all its mass at low frequency and uses a small high-frequency contribution to keep the same first moment in $u$, the normalized squared frequency. At fixed coupling this is the same physical second spectral moment. Figure~\ref{fig:gains} gives certified minimum onset gains: Einstein can lose while the upper bound still holds. The bars do not identify an optimizer; each compares two spectra at the same parameters.
 
 \begin{figure}[H]
 \centering
@@ -403,7 +403,7 @@ spectrum. Appendix~\ref{sec:cert} exhibits the reversal as an exact certificate 
 choices of the ratio.
 \end{remark}
 
-A direct measurement of the same competition, in the full Matsubara line at the wide
+A direct numerical calculation of the same competition, in the full Matsubara line at the wide
 counterexample's witness $q=1/200$, gives for the largest eigenvalue of
 $D^{-1/2}KD^{-1/2}$ the pair $4.4033\to0.7556$ for the Einstein line against
 $3.2054\to1.0975$ for the mixture, the two numbers of each pair being $\muS=0$ and
@@ -1235,9 +1235,9 @@ b_{{\rm GB},j}(q;t_1,t_2):=\lambda\left(\frac{1}{1+x}
 \end{equation}
 Furthermore, for all $x>0$ and $(t_1,t_2)\in[0,1]^2$:
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
-\item $0<b_{{\rm GB},j}(q;t_1,t_2)\le\lambda/(1+x)<\lambda/(qj^2)$ (since
-$(t_1+x)(1+t_2x)>x$ for $t_1,t_2\ge0$ and $x>0$), so Theorem~\ref{thm:asym} applies
-verbatim to $G_B^{(0)}$ for $q\ge4\lambda$.
+\item $0\le b_{{\rm GB},j}(q;t_1,t_2)\le\lambda/(1+x)<\lambda/(qj^2)$, with
+$b_{{\rm GB},j}>0$ except at $(t_1,t_2)=(0,0)$, where it is zero. The proof of
+Theorem~\ref{thm:asym} applies to $G_B^{(0)}$ for $q\ge4\lambda$.
 \item $B_j(q;t_1,t_2)$ is strictly decreasing in $t_1\in[0,1]$ and in $t_2\in[0,1]$, so
 $b_{{\rm GB},j}(q;t_1,t_2)$ is strictly increasing in both $t_1$ and $t_2$.
 \end{enumerate}
@@ -1255,9 +1255,10 @@ Substituting $u_1=t_1$ and $u_2=1/t_2$ (dividing numerator and denominator by $u
 $\eta\,B_j(q;t_1,t_2)$ and \eqref{eq:ajdiff}. Because $\Fcal_p^{(k)}(q)$ is affine in the
 transfer weights $a_j$, writing
 $\Fcal_{p_2}^{(k)}(q)=(1-\eta)\Fcal_{\delta_1}^{(k)}(q)+\eta(\Fcal_{\delta_1}^{(k)}(q)-\lambda\mathcal T(B))$
-gives \eqref{eq:gbform}. For $x>0$ and $t_1,t_2\ge0$, $(t_1+x)(1+t_2x)=x+t_1+t_2x^2+t_1t_2x>x$,
-giving $0<B_j<1/(1+x)$ and hence (i); (ii) is immediate since $(t_1+x)(1+t_2x)$ is strictly
-increasing in $t_1$ and $t_2$.
+gives \eqref{eq:gbform}. For $x>0$ and $t_1,t_2\ge0$, $(t_1+x)(1+t_2x)=x+t_1+t_2x^2+t_1t_2x\ge x$,
+with equality only at $(0,0)$. Thus $0<B_j\le1/(1+x)$, giving (i). At $(0,0)$ all
+transfer weights vanish, leaving the positive bare diagonal. Part (ii) follows since
+$(t_1+x)(1+t_2x)$ is strictly increasing in each parameter.
 \end{proof}
 
 \begin{theorem}[Small-repulsion optimality on {$\lambda\in[3/10,3]$} at $\muS/\lambda\le1/64$

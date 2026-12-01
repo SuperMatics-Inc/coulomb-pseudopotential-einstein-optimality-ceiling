@@ -66,7 +66,7 @@ def spectrum_comparison():
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlabel(r"Support coordinate $u=\omega^2/\Omega_E^2$ (log scale)")
     ax.set_ylabel("Probability mass at support point")
-    ax.set_title("Same first moment, different spectral support", loc="left", pad=9)
+    ax.set_title(r"Same first moment in $u$, different spectral support", loc="left", pad=9)
     ax.legend(
         handles=[
             Line2D([0], [0], color=VERMILION, marker="o", linewidth=2, markersize=5, label="Einstein line"),
@@ -114,7 +114,7 @@ def certified_gains():
     ax.set_xticks(positions, labels=labels)
     ax.set_xlabel("Parameter set")
     ax.set_ylabel("Certified lower bound on gain (%)")
-    ax.set_title("The Einstein ceiling can remain valid while its optimizer changes", loc="left", pad=9)
+    ax.set_title("Einstein can lose while the upper bound still holds", loc="left", pad=9)
     ax.set_ylim(0, 115)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.grid(axis="y", color=GRID, linewidth=0.7, zorder=0)

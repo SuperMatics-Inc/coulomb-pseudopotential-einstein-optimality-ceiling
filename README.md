@@ -1,25 +1,27 @@
 # The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling
 Research record: [The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling](https://supermatics.io/research/coulomb-pseudopotential-einstein-optimality).
 
-This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat-density-of-states, infinite-band linearized Eliashberg model with an even gap and a common strict frequency cutoff. The zero-repulsion ceiling remains an upper bound for any nonnegative pseudopotential, but its sharpness at fixed positive repulsion and a common cutoff is open in general. Seven exact two-line spectra have certified larger onsets than the Einstein line at the same coupling, second moment, pseudopotential and cutoff. The bars are lower bounds on model onset gains, not measured temperatures or material predictions.
+This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat-density-of-states, infinite-band linearized Eliashberg model with an even gap and a common strict frequency cutoff. The zero-repulsion ceiling remains an upper bound for any nonnegative pseudopotential, but its sharpness at fixed positive repulsion and a common cutoff is open in general. Seven rational two-line spectra have certified larger onsets than the Einstein line at the same coupling, second moment, pseudopotential and cutoff. The bars are lower bounds on model onset gains, not measured temperatures or material predictions.
 
-The figure compares the seven certified gain bounds in the table.
+Here $\lambda$ is the coupling, $M$ is the second spectral moment, $\mu^*$ is the pairing-only pseudopotential, $\omega_c$ is the common cutoff, $R=\omega_c/\sqrt{M/\lambda}$ is the normalized cutoff, and $k$ counts the folded modes strictly within it. Cases E1, E2 and E3 are the three above-half triples in the table, in order.
 
-![Certified lower bounds on gain over the Einstein line for seven exact two-line spectra, not measured temperatures.](paper/figures/certified-gains.png)
+The figure compares the seven certified gain bounds. It shows that Einstein can lose while the upper bound still holds, not which spectrum maximizes the onset.
+
+![Certified lower bounds on gain over the Einstein line for seven rational two-line spectra, not measured temperatures.](paper/figures/certified-gains.png)
 
 | Finding | Scope | Status |
 | :-- | :-- | :-- |
-| The zero-repulsion ceiling remains an upper bound. | At fixed coupling $\lambda$ and second moment $M$, for all $\mu^*\ge0$ in the stated model. | proved |
-| Three two-line spectra beat Einstein above half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(3,2,9/4),(2,3/2,4),(4,4,4)$. | certified |
-| Four two-line spectra beat Einstein below half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(25.6,12.2522,11.3),(26,12.48,10.6),(27,13.09,12.6),(28,13.692,12.4)$. The first ratio is exactly $61261/128000$. | certified |
+| The zero-repulsion ceiling remains an upper bound. | Fixed $(\lambda,M)$ for all $\mu^*\ge0$ in the stated model. | proved |
+| Three rational two-line spectra beat Einstein above half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(3,2,9/4),(2,3/2,4),(4,4,4)$ (E1, E2, E3, respectively). | certified |
+| Four rational two-line spectra beat Einstein below half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(25.6,12.2522,11.3),(26,12.48,10.6),(27,13.09,12.6),(28,13.692,12.4)$. The first ratio $\mu^*/\lambda$ is exactly $61261/128000$. | certified |
 | Fixed-$k=1$ Einstein crossings are unrealizable for any common $R>0$. | $\mu^*/\lambda=1/2$; the certificate covers $\lambda\in\{10,20,25,35,50,65,152\}$ only. | certified |
 | Einstein maximizes the onset in the small-repulsion band. | Fixed $(\lambda,M)$, $\lambda\in[3/10,3]$, $0\le\mu^*/\lambda\le1/64$, any common $R\ge0$. Strict win off a mask jump; a tie is possible at a jump. | certified |
 | The two-line threshold boundary. | Floating-point phase scan on a grid. | numerical |
 | Sharpness of the zero-repulsion upper bound at fixed positive $\mu^*$ and common cutoff. | Not settled in general. | open |
 
-Here $\mu^*$ is the pairing-only pseudopotential, $\omega_c$ is the common cutoff, $R=\omega_c/\sqrt{M/\lambda}$ is the normalized cutoff, and $k$ counts the folded modes strictly within it. Figure source: `paper/figures/generate_figures.py`; values from Tables `tab:cex` and `tab:half` in `paper/main.tex`.
+Figure source: [`paper/figures/generate_figures.py`](paper/figures/generate_figures.py); values from Tables `tab:cex` and `tab:half` in `paper/main.tex`.
 
-The DOIs and version below identify the public release (26 pages). The checked-in `paper/main.pdf` is an unpublished candidate (28 pages) without a DOI; [`BUILD.md`](BUILD.md) lists both hashes separately.
+The DOIs and version below identify the public release (26 pages). The checked-in [candidate PDF](paper/main.pdf) has 28 pages and no DOI; [`BUILD.md`](BUILD.md) lists both hashes separately.
 
 Davis Rens  
 SuperMatics Inc.  
@@ -35,7 +37,7 @@ supplement <https://doi.org/10.5281/zenodo.24409779>.
 
 ## What this repository contains
 
-This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 321,551 bytes; SHA-256: `fe7834c86051704024bce4869d54e91564426617296a1ab0c20478e64b8060e0`). The DOIs above identify the unchanged public Version 2 release.
+This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 317,427 bytes; SHA-256: `e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61`). The DOIs above identify the unchanged public Version 2 release.
 
 The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text.
 
@@ -67,7 +69,7 @@ crossing `9 q_E^(1) = q_ph` is reported at `lambda ≈ 9.85` instead of the earl
 Version 2 is deposited as a new version of the Version 1 records, so both versions stay
 citable.
 
-**Erratum for the public Version 2 text.** The fixed-$k=1$ unrealizability certificate covers the seven Einstein crossings listed above, not every $\lambda\ge10$. In the mechanism remark, the moment condition gives $u_1=(1-wu_2)/(1-w)$, not $u_1\approx1/(1-w)<1$. The low support is close to $1$ when $wu_2$ is small. The candidate corrects both points without changing the certificates.
+**Errata for the public Version 2 text.** The fixed-$k=1$ unrealizability certificate covers the seven Einstein crossings listed above, not every $\lambda\ge10$. In the mechanism remark, the moment condition gives $u_1=(1-wu_2)/(1-w)$, not $u_1\approx1/(1-w)<1$. The low support is close to $1$ when $wu_2$ is small. In Lemma `lem:gb`, the two-line kernel weights are nonnegative on the closed parameter square and strictly positive except at $(t_1,t_2)=(0,0)$, where the operator is the positive bare diagonal. These corrections leave the stability conclusions and certificates unchanged.
 
 ## Scope
 
@@ -176,7 +178,7 @@ sha256sum -c MANIFEST.sha256
   the archive proves itself without the git checkout.
 - `paper`: builds `paper/main.tex` with Tectonic at the pinned `SOURCE_DATE_EPOCH` and
   requires the rebuilt PDF to match the checked-in candidate byte for byte
-  (`733ecc7d12d7ab3b3f7963af3c03e172e9c2761774abde2c3d5cb4cd727cf927`), with 28 pages,
+  (`e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61`), with 28 pages,
   no overfull or underfull boxes, no undefined reference, the ORCID link, and the PDF
   prose and disclosure checks.
 
