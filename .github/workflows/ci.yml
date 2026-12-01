@@ -5,7 +5,7 @@ permissions:
 env:
   PYTHON_VERSION: '3.12'
   DEPS: 'numpy==2.5.5 scipy==1.18.1 mpmath==1.3.0 sympy==1.14.0'
-  PDF_SHA256: 'e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61'
+  PDF_SHA256: 'b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70'
 jobs:
   tree:
     runs-on: ubuntu-latest

@@ -10,6 +10,14 @@ This is an unpublished working-copy candidate. The public Version 2 DOIs and rel
 - Removed revision commentary and dash typography from the manuscript. The acknowledgments, disclosures, and data-availability block are byte-identical to the public source, including the four legacy `Section` reference phrases required by that block.
 - Defined E1, E2 and E3 before the figures and put the README notation key before the plot and table. The float64 eigenvalue example is a numerical calculation, not a measurement.
 
+## Round 3 review fixes
+
+1. Both results tables give the strictness test at the Einstein onset $q_E$ and state the exact two-line tie, including the parameter triple, equal masses, supports and shared onset. The fixed moments, common cutoff and small-repulsion interval are unchanged.
+2. The Version 2 summary now states unrealizability at each of the seven certified couplings without inferring realizability or unrealizability elsewhere. `cor:unrealizable` already gave exactly that scope and was left unchanged.
+3. `CLAIMS.md` pins the historical locators to the public Version 2 source by DOI, commit and SHA-256. A stable-label crosswalk and `BUILD.md` point to the candidate's sections, statements and evidence key in the `tab:overview` caption. The original evidence and review provenance are retained.
+
+Round 3 changes no theorem-like statement, certificate or verifier. The three corrections below predate this round and remain the only differences from `origin/main` after normalization.
+
 ## Figures
 
 - `paper/figures/spectrum-comparison.pdf` shows how the Einstein line and the E1 two-line witness share the first moment in normalized squared frequency $u$. The exact masses and parameters come from Table `tab:cex` in `paper/main.tex`; the spectra are model inputs, not measured data.
@@ -25,9 +33,11 @@ From the repository root:
 
 Tectonic 0.17.0 exited 0. The LaTeX log contains no overfull or underfull boxes, undefined references or citations, or LaTeX warnings. The engine printed a local Fontconfig notice.
 
+Round 3 keeps the candidate at 28 pages. A 2x render comparison against the reviewed candidate found that only pages 2 and 3 changed; the other 26 page rasters are identical.
+
 | Artifact | Pages | Bytes | SHA-256 |
 | :-- | :-- | :-- | :-- |
-| Unpublished candidate `paper/main.pdf` | 28 | 317427 | `e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61` |
+| Unpublished candidate `paper/main.pdf` | 28 | 318084 | `b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70` |
 | Public Version 2 (unchanged) | 26 | 269848 | `9d3bd9975260cc255a6f1b30dd56d018ae6e5afbaaa6b4cee5c24f5387a3bb55` |
 
 CI pins the candidate hash without changing the public release identifiers. Both checksum lists cover the corrected candidate tree; neither changes the public release record.

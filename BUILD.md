@@ -10,7 +10,7 @@ supplement records under `records/` (the Version 2 record is `records/einstein-o
   tool required; the bibliography is run by Tectonic itself.
 - Reproducible build timestamp: `SOURCE_DATE_EPOCH=1795132800`.
 - Files: `main.tex` (source), `refs.bib` (bibliography), `main.pdf` (28 pages), the vector
-  figures in `paper/figures/`, and `CLAIMS.md` (statement-to-source map). The two figure
+  figures in `paper/figures/`, and `CLAIMS.md` (Version 2 evidence and candidate navigation). The two figure
   PDFs are bundled under `paper/figures/`; no external data files are read at build time.
 - The released Version 1 manuscript has sha256
   `3e18408a59fc3f8c2c42ed257d3638fb874ec67f6eea03c7aedba287ea8f8d9e`; it is the archived
@@ -27,9 +27,9 @@ from the repository root with Tectonic 0.17.0:
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `paper/main.tex` | 110208 | `274ca97d61906298711ad11da507971a7bb730ff84a7b51560b8c68f1ce2c5a4` |
+| `paper/main.tex` | 110339 | `99b2aaf9ff1aa935d3b6e998a97d4df70736526e1ca2cb0bd72a1737ecf81cb7` |
 | `paper/refs.bib` | 3893 | `a4ce2395b780a265d4f61cf58857ad2fe6f7cb54e366142e287f30d030a10ac9` |
-| `paper/main.pdf` | 317427 | `e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61` |
+| `paper/main.pdf` | 318084 | `b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70` |
 
 The public Version 2 PDF had 26 pages; this candidate has 28. Tectonic exited 0;
 the LaTeX log contains no overfull boxes, underfull boxes, undefined references,
@@ -101,15 +101,16 @@ Text is extracted from `main.pdf` and matched case sensitively:
 7. Appendix H: certified counterexamples below one half (Table 5), certified anchors (Table 6), analytic regimes, the seven-coupling fixed-mask audit (Table 7), the small-repulsion and second-variation results, and the numerical phase scan (Table 8). The headline below-half theorem appears in the Overview.
 8. Appendices I and J: scope and open problems. Acknowledgments and disclosures, data availability, and references.
 
-Labels are set as small capitals directly after the statement they qualify, one label per
-statement; no statement carries two labels. Every label assignment and its source is in
-`CLAIMS.md`.
+The candidate defines its evidence labels in the caption of `tab:overview`. Labels are
+set as small capitals directly after the statements they qualify. [`CLAIMS.md`](CLAIMS.md)
+pins the line references to the public Version 2 source, preserves the evidence and review
+provenance, and gives stable labels for the corresponding candidate sections and statements.
 
 ## Regenerating after a source change
 
 1. Edit `main.tex` (and `refs.bib` only by copying DOI and title pairs from a released
    bibliography under the same project; nothing is invented).
-2. Update `CLAIMS.md` with the new statement, its `file:line` source and its label.
+2. If a candidate location changes, update the stable-label pointers in `CLAIMS.md` without renumbering the public Version 2 locators.
 3. Rebuild from the repository root using the pinned command above and re-run the text checks.
 4. If a labelled section changes (a repair landing, or a re-review upgrading it), update
    that section and `CLAIMS.md` together and record the change in the repair log; a label

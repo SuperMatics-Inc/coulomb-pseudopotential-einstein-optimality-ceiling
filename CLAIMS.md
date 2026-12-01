@@ -1,15 +1,36 @@
-# CLAIMS - statement to source map for `main.pdf`
+# CLAIMS - statement-to-source map for public Version 2
 
-Every statement in `main.tex` maps below to a reviewed source with `file:line`, or is
-flagged as derived in this paper or as provisional. Source paths are relative to the
-release repository (`records/common-cutoff/`, `records/mustar-half/`,
-`records/einstein-opt2/`, `C-LAMBDA/`), and `main.tex` abbreviates `paper/main.tex`
-throughout. Paper locations are given by `main.tex` line and by section label.
+This map preserves the reviewed evidence and locators for the public Version 2 preprint
+([DOI 10.5281/zenodo.24416391](https://doi.org/10.5281/zenodo.24416391)). Bare `main.tex`
+line references in Sections 1 to 9 and the Version 2 log index `paper/main.tex` at commit
+[`1d94d40f2b6ccddad9534cd6f4d7ff30e7eef62f`](https://github.com/SuperMatics-Inc/coulomb-pseudopotential-einstein-optimality-ceiling/blob/1d94d40f2b6ccddad9534cd6f4d7ff30e7eef62f/paper/main.tex)
+(SHA-256 `0eb17fe0de77bb723bcec2233baf3edd752e77fb0c1d6a238d6cd93d56588894`),
+not the [checked-in candidate](paper/main.tex). The earlier repair logs retain their
+historical locators. Paths under `records/` and `C-LAMBDA/` are relative to the repository root.
+
+### Finding the same material in the candidate
+
+Search [`paper/main.tex`](paper/main.tex) for the stable `\label{...}` keys below and in
+the statement rows. The candidate Overview (`sec:overview`) contains the evidence key
+in the caption of `tab:overview` and the headline statements `cor:value`, `thm:cert`,
+and `thm:half`. The corresponding arguments and datasets remain in the appendices.
+
+| Version 2 section in this map | Candidate section and detail labels |
+| :-- | :-- |
+| 1. Model and common cutoff | Appendix B, `sec:model` |
+| 2. Structural reduction | Appendix C, `sec:reduce` |
+| 3 and 4. Dominance and positive repulsion | Appendix D, `sec:dom` |
+| 5. Certified counterexamples | Appendix E, `sec:cert`, `tab:cex` |
+| 6. Certified brackets and calibration | Appendix F, `sec:brackets`, `tab:brackets` |
+| 7. Direct cross-check | Appendix G, `sec:num`, `tab:direct` |
+| 8. Below one half | Appendix H: certificates `sec:half:cert`; analytic regimes `sec:half:proof`; phase data `sec:half:num`, `tab:phase` |
+| 8. Realizability, small repulsion and second variation | Appendix H: `lem:realizable`, `cor:unrealizable`, `tab:realizable`, `lem:gb`, `thm:smallr` (tie: `eq:clifftie`), `thm:d2`, `cor:d2cert` |
+| 9. Scope and open problems | Appendices I and J, `sec:not`, `sec:open` |
 
 ## 0. Label vocabulary used in the paper
 
-The paper uses exactly one label per statement and carries it in the text, printed as
-small capitals `(proved)`, `(certified)`, `(numerical)`, `(open)` and defined in the abstract:
+The public Version 2 preprint uses exactly one label per statement and carries it in the text, printed as
+small capitals `(proved)`, `(certified)`, `(numerical)`, `(open)` and defined in its abstract:
 `PROVED` (an argument is given in the paper), `CERTIFIED` (a finite exact computer
 assisted certificate exists, verified by two independently written checkers), `NUMERICAL`
 (float results that establish no bound), `OPEN` (no result). No statement in the paper is a

@@ -5,6 +5,8 @@ This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat
 
 Here $\lambda$ is the coupling, $M$ is the second spectral moment, $\mu^*$ is the pairing-only pseudopotential, $\omega_c$ is the common cutoff, $R=\omega_c/\sqrt{M/\lambda}$ is the normalized cutoff, and $k$ counts the folded modes strictly within it. Cases E1, E2 and E3 are the three above-half triples in the table, in order.
 
+For a spectral frequency $\omega$, $u=\omega^2/(M/\lambda)$ is its normalized squared frequency. The dimensionless temperature is $q=(2\pi k_{\mathrm B}T/\sqrt{M/\lambda})^2$, with $k_{\mathrm B}$ the Boltzmann constant; $q_E$ is the Einstein onset in these units.
+
 The figure compares the seven certified gain bounds. It shows that Einstein can lose while the upper bound still holds, not which spectrum maximizes the onset.
 
 ![Certified lower bounds on gain over the Einstein line for seven rational two-line spectra, not measured temperatures.](paper/figures/certified-gains.png)
@@ -15,7 +17,7 @@ The figure compares the seven certified gain bounds. It shows that Einstein can 
 | Three rational two-line spectra beat Einstein above half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(3,2,9/4),(2,3/2,4),(4,4,4)$ (E1, E2, E3, respectively). | certified |
 | Four rational two-line spectra beat Einstein below half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(25.6,12.2522,11.3),(26,12.48,10.6),(27,13.09,12.6),(28,13.692,12.4)$. The first ratio $\mu^*/\lambda$ is exactly $61261/128000$. | certified |
 | Fixed-$k=1$ Einstein crossings are unrealizable for any common $R>0$. | $\mu^*/\lambda=1/2$; the certificate covers $\lambda\in\{10,20,25,35,50,65,152\}$ only. | certified |
-| Einstein maximizes the onset in the small-repulsion band. | Fixed $(\lambda,M)$, $\lambda\in[3/10,3]$, $0\le\mu^*/\lambda\le1/64$, any common $R\ge0$. Strict win off a mask jump; a tie is possible at a jump. | certified |
+| Einstein maximizes the onset over all spectra in the small-repulsion band. | Fixed $(\lambda,M)$, $\lambda\in[3/10,3]$, $0\le\mu^*/\lambda\le1/64$, any common $R\ge0$. Strict win if $4R^2\ne(2m+1)^2q_E$ at the Einstein onset $q_E$ for every integer $m\ge0$. At $(\lambda,\mu^*,R^2)=(2,1/32,404521/1250)$, equal masses at $u=1\pm1/1024$ tie Einstein at $q=962/625$. | certified |
 | The two-line threshold boundary. | Floating-point phase scan on a grid. | numerical |
 | Sharpness of the zero-repulsion upper bound at fixed positive $\mu^*$ and common cutoff. | Not settled in general. | open |
 
@@ -37,9 +39,9 @@ supplement <https://doi.org/10.5281/zenodo.24409779>.
 
 ## What this repository contains
 
-This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 317,427 bytes; SHA-256: `e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61`). The DOIs above identify the unchanged public Version 2 release.
+This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 318,084 bytes; SHA-256: `b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70`). The DOIs above identify the unchanged public Version 2 release.
 
-The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text.
+The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text. [`CLAIMS.md`](CLAIMS.md) pins the public Version 2 line references and gives stable labels for finding the corresponding results in the candidate.
 
 The Version 2 paper reports seven exact Einstein brackets recording the folded stability form as a
 positive semidefinite rank-one term; three two-line spectra sharing a profile; four further
@@ -48,8 +50,8 @@ a direct-discretization cross-check; numerical phase data; and, new in Version 2
 realizability lemma for a common cutoff with its certified `k = 1` unrealizability audit, an
 explicit small-repulsion optimality threshold with its jump-cliff onset tie, and the
 second-variation operator with its certified positivity. Each statement in the text carries
-exactly one of the labels `PROVED`, `CERTIFIED`, `NUMERICAL`, `OPEN`, defined in the paper's
-abstract and matched row by row to its reviewed source in `CLAIMS.md`.
+exactly one of the labels `PROVED`, `CERTIFIED`, `NUMERICAL`, `OPEN`, defined in the public
+Version 2 abstract and in the candidate's “Results at a glance” table caption.
 
 ## What changed in Version 2
 
@@ -58,8 +60,8 @@ nothing. No `PROVED` theorem and no `CERTIFIED` counterexample or bracket of Ver
 changed. The additions are Lemma `lem:realizable` (exact necessary and sufficient conditions
 for a common cutoff to realize a fixed-`k` crossing), Corollary `cor:unrealizable` and
 Table `tab:realizable` (the fixed-`k=1` Einstein crossing at `mu*/lambda = 1/2` is unrealizable under
-a common cutoff for exactly `lambda in {10, 20, 25, 35, 50, 65, 152}`; this finite list does not establish
-unrealizability for every `lambda >= 10`), Lemma `lem:gb` (exact two-line difference kernel),
+a common cutoff at each of the seven certified couplings `lambda in {10, 20, 25, 35, 50, 65, 152}`;
+the corollary makes no claim about other couplings), Lemma `lem:gb` (exact two-line difference kernel),
 Theorem `thm:smallr` (the threshold `r_0 = 1/64` on `lambda in [3/10,3]` for all `R >= 0`
 and the exact jump-cliff onset tie), Theorem `thm:d2` (the second-variation operator and the
 local strict maximality criterion) and Corollary `cor:d2cert` (its certified positivity on
@@ -178,7 +180,7 @@ sha256sum -c MANIFEST.sha256
   the archive proves itself without the git checkout.
 - `paper`: builds `paper/main.tex` with Tectonic at the pinned `SOURCE_DATE_EPOCH` and
   requires the rebuilt PDF to match the checked-in candidate byte for byte
-  (`e5aa6995ddff9f6f780cfbed4ed3ed15a7f54d62ab9b918fcb1fb16c7d970f61`), with 28 pages,
+  (`b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70`), with 28 pages,
   no overfull or underfull boxes, no undefined reference, the ORCID link, and the PDF
   prose and disclosure checks.
 
