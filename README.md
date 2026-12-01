@@ -1,20 +1,25 @@
 # The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling
 Research record: [The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling](https://supermatics.io/research/coulomb-pseudopotential-einstein-optimality).
 
-This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat-density-of-states, infinite-band linearized Eliashberg model with an even gap and a common frequency cutoff. For every nonnegative pseudopotential, the Einstein-based upper ceiling on the linear onset remains valid, but the Einstein line is not always the maximizing spectrum. Seven exact two-line examples have certified larger onsets at the same coupling, second moment, pseudopotential and cutoff, including four examples below $\mu^*/\lambda=1/2$. The bars below are certified lower bounds on onset gains, not measured temperatures or material predictions.
+This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat-density-of-states, infinite-band linearized Eliashberg model with an even gap and a common strict frequency cutoff. The zero-repulsion ceiling remains an upper bound for any nonnegative pseudopotential, but its sharpness at fixed positive repulsion and a common cutoff is open in general. Seven exact two-line spectra have certified larger onsets than the Einstein line at the same coupling, second moment, pseudopotential and cutoff. The bars are lower bounds on model onset gains, not measured temperatures or material predictions.
+
+The figure compares the seven certified gain bounds in the table.
 
 ![Certified lower bounds on gain over the Einstein line for seven exact two-line spectra, not measured temperatures.](paper/figures/certified-gains.png)
 
 | Finding | Scope | Status |
-|---|---|---|
-| The Einstein-based onset ceiling remains an upper bound. | Every $\mu^*\ge0$ in the stated model. | proved |
-| The Einstein line need not maximize the onset. | Seven certified two-line examples at fixed $(\lambda,M,\mu^*,\omega_c)$; four have $\mu^*/\lambda<1/2$. | certified |
-| Fixed-$k=1$ crossings are unrealizable. | $\mu^*/\lambda=1/2$ and only $\lambda\in\{10,20,25,35,50,65,152\}$. | certified |
-| The two-line threshold boundary. | Finite-precision phase data. | numerical |
-| Optimality outside the proved and certified regions. | Interior of $\mu^*/\lambda\le1/2$. | open |
+| :-- | :-- | :-- |
+| The zero-repulsion ceiling remains an upper bound. | At fixed coupling $\lambda$ and second moment $M$, for all $\mu^*\ge0$ in the stated model. | proved |
+| Three two-line spectra beat Einstein above half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(3,2,9/4),(2,3/2,4),(4,4,4)$. | certified |
+| Four two-line spectra beat Einstein below half. | Same $(\lambda,M,\mu^*,\omega_c)$ in each comparison; $(\lambda,\mu^*,R^2)=(25.6,12.2522,11.3),(26,12.48,10.6),(27,13.09,12.6),(28,13.692,12.4)$. The first ratio is exactly $61261/128000$. | certified |
+| Fixed-$k=1$ Einstein crossings are unrealizable for any common $R>0$. | $\mu^*/\lambda=1/2$; the certificate covers $\lambda\in\{10,20,25,35,50,65,152\}$ only. | certified |
+| Einstein maximizes the onset in the small-repulsion band. | Fixed $(\lambda,M)$, $\lambda\in[3/10,3]$, $0\le\mu^*/\lambda\le1/64$, any common $R\ge0$. Strict win off a mask jump; a tie is possible at a jump. | certified |
+| The two-line threshold boundary. | Floating-point phase scan on a grid. | numerical |
+| Sharpness of the zero-repulsion upper bound at fixed positive $\mu^*$ and common cutoff. | Not settled in general. | open |
 
-Figure source: `paper/figures/generate_figures.py`; values from Tables `tab:cex` and `tab:half` in `paper/main.tex`.
+Here $\mu^*$ is the pairing-only pseudopotential, $\omega_c$ is the common cutoff, $R=\omega_c/\sqrt{M/\lambda}$ is the normalized cutoff, and $k$ counts the folded modes strictly within it. Figure source: `paper/figures/generate_figures.py`; values from Tables `tab:cex` and `tab:half` in `paper/main.tex`.
 
+The DOIs and version below identify the public release (26 pages). The checked-in `paper/main.pdf` is an unpublished candidate (28 pages) without a DOI; [`BUILD.md`](BUILD.md) lists both hashes separately.
 
 Davis Rens  
 SuperMatics Inc.  
@@ -62,6 +67,8 @@ crossing `9 q_E^(1) = q_ph` is reported at `lambda ≈ 9.85` instead of the earl
 Version 2 is deposited as a new version of the Version 1 records, so both versions stay
 citable.
 
+**Erratum for the public Version 2 text.** The fixed-$k=1$ unrealizability certificate covers the seven Einstein crossings listed above, not every $\lambda\ge10$. In the mechanism remark, the moment condition gives $u_1=(1-wu_2)/(1-w)$, not $u_1\approx1/(1-w)<1$. The low support is close to $1$ when $wu_2$ is small. The candidate corrects both points without changing the certificates.
+
 ## Scope
 
 Bounds are on the model quantity `T_lin`, the linear instability onset of the linearized
@@ -89,8 +96,8 @@ here.
 ## Layout
 
 | Path | Contents |
-|---|---|
-| `paper/` | `main.tex`, `refs.bib`, `main.pdf` (the released bytes) |
+| :-- | :-- |
+| `paper/` | Manuscript sources, figures and the unpublished candidate `main.pdf` |
 | `CLAIMS.md` | statement-to-source map with one label per statement, and the version log |
 | `BUILD.md` | the paper's build record, including the byte hashes of `paper/main.tex`, `paper/refs.bib` and `paper/main.pdf` |
 | `CITATION.cff` | citation metadata for this version |
@@ -168,10 +175,10 @@ sha256sum -c MANIFEST.sha256
   `MANIFEST.sha256` on the unpacked bytes, and runs the same `.github/replay.sh` there, so
   the archive proves itself without the git checkout.
 - `paper`: builds `paper/main.tex` with Tectonic at the pinned `SOURCE_DATE_EPOCH` and
-  requires the rebuilt PDF to hash to the released `paper/main.pdf` byte for byte
-  (`9d3bd9975260cc255a6f1b30dd56d018ae6e5afbaaa6b4cee5c24f5387a3bb55`), 26 pages, no
-  overfull or underfull boxes, no undefined reference, no Version 2 DOI inside the text,
-  and every text check of `BUILD.md` re-run on the rebuilt PDF.
+  requires the rebuilt PDF to match the checked-in candidate byte for byte
+  (`733ecc7d12d7ab3b3f7963af3c03e172e9c2761774abde2c3d5cb4cd727cf927`), with 28 pages,
+  no overfull or underfull boxes, no undefined reference, the ORCID link, and the PDF
+  prose and disclosure checks.
 
 ## Licence
 

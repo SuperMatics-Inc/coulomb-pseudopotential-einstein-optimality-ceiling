@@ -5,7 +5,7 @@ permissions:
 env:
   PYTHON_VERSION: '3.12'
   DEPS: 'numpy==2.5.5 scipy==1.18.1 mpmath==1.3.0 sympy==1.14.0'
-  PDF_SHA256: '78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41'
+  PDF_SHA256: '733ecc7d12d7ab3b3f7963af3c03e172e9c2761774abde2c3d5cb4cd727cf927'
 jobs:
   tree:
     runs-on: ubuntu-latest
@@ -40,7 +40,7 @@ jobs:
           MANIFEST.sha256
           README.md
           EOF
-          # paper/ carries manuscript sources, figures and the released PDF.
+          # paper/ carries manuscript sources, figures and the candidate PDF.
           printf 'paper/main.tex\npaper/main.pdf\npaper/refs.bib\npaper/figures/generate_figures.py\npaper/figures/spectrum-comparison.pdf\npaper/figures/certified-gains.pdf\npaper/figures/certified-gains.png\n' > "$P/allowed-paper.txt"
           awk -F/ 'NF==1 || ($1==".github")' "$P/tracked.txt" | sort > "$P/root-actual.txt"
           sort "$P/allowed-root.txt" > "$P/root-allowed-sorted.txt"
@@ -84,7 +84,8 @@ jobs:
           grep -qF 'doi: 10.5281/zenodo.24416392' CITATION.cff
           grep -qF 'doi: 10.5281/zenodo.24416391' CITATION.cff
           grep -qF '## 15. Version 2 pre-release review fixes' CLAIMS.md
-          grep -qF '## Bytes at this build (Version 2)' BUILD.md
+          grep -qF '## Unpublished readable-revision candidate' BUILD.md
+          grep -qF '## Public Version 2 bytes (unchanged)' BUILD.md
           grep -qF "$PDF_SHA256" BUILD.md
       - name: Public prose safeguards
         run: |
