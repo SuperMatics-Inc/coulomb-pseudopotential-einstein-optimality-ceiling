@@ -6,7 +6,7 @@ This is an unpublished working-copy candidate. The public Version 2 DOIs and rel
 
 - Added an opening Overview, a Results at a glance table, short headline statements, and two figures before the appendix material.
 - Retained the original technical sections after the new front matter as Appendices A–J. No theorem-like statement was changed or removed in the revision.
-- The page-2 table now follows its heading. Pages 1–4 were rendered at 80 dpi and reviewed; the overview, table, and figures have readable spacing and captions.
+- The page-2 Results at a glance table follows its heading. The phase-scan table is fixed after its full supporting discussion rather than floating ahead of its lead-in. All 28 candidate pages were rendered at 2x with PyMuPDF and visually reviewed; the overview, tables, and figures have readable spacing and captions.
 
 ## Figures
 
@@ -18,11 +18,11 @@ This is an unpublished working-copy candidate. The public Version 2 DOIs and rel
 
 Command:
 
-    SOURCE_DATE_EPOCH=1795132800 D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir D:/dev/scratch/coulomb-readable-build
+    SOURCE_DATE_EPOCH=1795132800 D:/dev/tools/tectonic/tectonic.exe -X compile paper/main.tex --keep-logs --outdir paper
 
-Output: exit code 0; 28 pages. The original public Version 2 PDF was 26 pages. Tectonic's LaTeX log had zero overfull boxes, underfull boxes, undefined references/citations, and LaTeX warnings. Its console also reported repeated PDF object names for table and figure destinations; those messages were not present in `main.log`.
+Output: Tectonic exited 0; 28 pages. The original public Version 2 PDF was 26 pages. The LaTeX log contains no overfull boxes, underfull boxes, undefined references or citations, or LaTeX warnings. Tectonic's console also printed the local Fontconfig notice and repeated PDF object names for table and figure destinations; these messages were not present as LaTeX log warnings.
 
-Candidate PDF: `paper/main.pdf`, 321,495 bytes, SHA-256 `78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41`.
+Candidate PDF: `paper/main.pdf`, 321,551 bytes, SHA-256 `fe7834c86051704024bce4869d54e91564426617296a1ab0c20478e64b8060e`.
 
 ## Verbatim check
 

@@ -26,9 +26,9 @@ It was built from the repository root with Tectonic 0.17.0 and
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `paper/main.tex` | 110699 | `b4aa7321621e496a9a6e08c406da841a532e1817414d1731345a09e054481a1d` |
+| `paper/main.tex` | 110699 | `8f342d3f64675a4b5ea11c84659bba64d6ad677229c01868d69aa313d1218364` |
 | `paper/refs.bib` | 3895 | `9d56e7292d499f044b6eaf12df61ea7aec5cf216b2f2995b873a1667f4264cd2` |
-| `paper/main.pdf` | 321495 | `78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41` |
+| `paper/main.pdf` | 321551 | `fe7834c86051704024bce4869d54e91564426617296a1ab0c20478e64b8060e0` |
 
 The public Version 2 PDF had 26 pages; this candidate has 28. Tectonic exited 0;
 the LaTeX log contains no overfull boxes, underfull boxes, undefined references or

@@ -30,7 +30,7 @@ supplement <https://doi.org/10.5281/zenodo.24409779>.
 
 ## What this repository contains
 
-This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 321,495 bytes; SHA-256: `78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41`). The DOIs above identify the unchanged public Version 2 release.
+This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 321,551 bytes; SHA-256: `fe7834c86051704024bce4869d54e91564426617296a1ab0c20478e64b8060e0`). The DOIs above identify the unchanged public Version 2 release.
 
 The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text.
 
