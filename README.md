@@ -55,7 +55,7 @@ Version 2 abstract and in the candidate's “Results at a glance” table captio
 
 ## What changed in Version 2
 
-Version 2 adds Appendix H results and corrects the numerical phase table; it withdraws
+Version 2 adds Section 8.2 results and corrects the numerical phase table; it withdraws
 nothing. No `PROVED` theorem and no `CERTIFIED` counterexample or bracket of Version 1
 changed. The additions are Lemma `lem:realizable` (exact necessary and sufficient conditions
 for a common cutoff to realize a fixed-`k` crossing), Corollary `cor:unrealizable` and

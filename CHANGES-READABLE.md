@@ -18,6 +18,10 @@ This is an unpublished working-copy candidate. The public Version 2 DOIs and rel
 
 Round 3 changes no theorem-like statement, certificate or verifier. The three corrections below predate this round and remain the only differences from `origin/main` after normalization.
 
+## Round 4 review fix
+
+The README now gives the public Version 2 location, Section 8.2. Appendix H is the location in the unpublished candidate, as mapped in `CLAIMS.md` and `BUILD.md`. The optional certificate-sketch paragraph break was not taken; the manuscript, figures and PDF are unchanged from round 3. The pinned `SOURCE_DATE_EPOCH=1795132800`, build facts and public citation metadata still apply. Both manifests and the CI README digest check pin the corrected README. No statement corrections were added in round 4.
+
 ## Figures
 
 - `paper/figures/spectrum-comparison.pdf` shows how the Einstein line and the E1 two-line witness share the first moment in normalized squared frequency $u$. The exact masses and parameters come from Table `tab:cex` in `paper/main.tex`; the spectra are model inputs, not measured data.
