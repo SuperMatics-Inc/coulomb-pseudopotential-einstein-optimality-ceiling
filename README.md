@@ -1,6 +1,21 @@
 # The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling
 Research record: [The Coulomb pseudopotential and the optimality of the Einstein spectrum for the linear Eliashberg ceiling](https://supermatics.io/research/coulomb-pseudopotential-einstein-optimality).
 
+This paper studies a pairing-only Coulomb pseudopotential in the isotropic, flat-density-of-states, infinite-band linearized Eliashberg model with an even gap and a common frequency cutoff. For every nonnegative pseudopotential, the Einstein-based upper ceiling on the linear onset remains valid, but the Einstein line is not always the maximizing spectrum. Seven exact two-line examples have certified larger onsets at the same coupling, second moment, pseudopotential and cutoff, including four examples below $\mu^*/\lambda=1/2$. The bars below are certified lower bounds on onset gains, not measured temperatures or material predictions.
+
+![Certified lower bounds on gain over the Einstein line for seven exact two-line spectra, not measured temperatures.](paper/figures/certified-gains.png)
+
+| Finding | Scope | Status |
+|---|---|---|
+| The Einstein-based onset ceiling remains an upper bound. | Every $\mu^*\ge0$ in the stated model. | proved |
+| The Einstein line need not maximize the onset. | Seven certified two-line examples at fixed $(\lambda,M,\mu^*,\omega_c)$; four have $\mu^*/\lambda<1/2$. | certified |
+| Fixed-$k=1$ crossings are unrealizable. | $\mu^*/\lambda=1/2$ and only $\lambda\in\{10,20,25,35,50,65,152\}$. | certified |
+| The two-line threshold boundary. | Finite-precision phase data. | numerical |
+| Optimality outside the proved and certified regions. | Interior of $\mu^*/\lambda\le1/2$. | open |
+
+Figure source: `paper/figures/generate_figures.py`; values from Tables `tab:cex` and `tab:half` in `paper/main.tex`.
+
+
 Davis Rens  
 SuperMatics Inc.  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)  
@@ -13,12 +28,13 @@ Source: <https://github.com/SuperMatics-Inc/coulomb-pseudopotential-einstein-opt
 Version 1 of the same records: paper <https://doi.org/10.5281/zenodo.24409773>, replay
 supplement <https://doi.org/10.5281/zenodo.24409779>.
 
-## What this deposit is
+## What this repository contains
 
-This repository carries the preprint `paper/main.pdf` (26 pages) and the complete replay
-supplement for it: the exact certificates behind every certified number in the paper, the
-proof notes, the statement-to-source map, and the independent reviews of the reviewed text.
-The paper reports seven exact Einstein brackets recording the folded stability form as a
+This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 321,495 bytes; SHA-256: `78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41`). The DOIs above identify the unchanged public Version 2 release.
+
+The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text.
+
+The Version 2 paper reports seven exact Einstein brackets recording the folded stability form as a
 positive semidefinite rank-one term; three two-line spectra sharing a profile; four further
 counterexamples at `mu* = 1/2`; four sub-one-half counterexamples and four certified anchors;
 a direct-discretization cross-check; numerical phase data; and, new in Version 2, the exact
@@ -30,12 +46,13 @@ abstract and matched row by row to its reviewed source in `CLAIMS.md`.
 
 ## What changed in Version 2
 
-Version 2 adds Section 8.2 results and corrects the numerical phase table; it withdraws
+Version 2 adds Appendix H results and corrects the numerical phase table; it withdraws
 nothing. No `PROVED` theorem and no `CERTIFIED` counterexample or bracket of Version 1
 changed. The additions are Lemma `lem:realizable` (exact necessary and sufficient conditions
 for a common cutoff to realize a fixed-`k` crossing), Corollary `cor:unrealizable` and
-Table `tab:realizable` (the single-mode crossing at `mu*/lambda = 1/2` is unrealizable under
-any common cutoff for `lambda >= 10`), Lemma `lem:gb` (exact two-line difference kernel),
+Table `tab:realizable` (the fixed-`k=1` Einstein crossing at `mu*/lambda = 1/2` is unrealizable under
+a common cutoff for exactly `lambda in {10, 20, 25, 35, 50, 65, 152}`; this finite list does not establish
+unrealizability for every `lambda >= 10`), Lemma `lem:gb` (exact two-line difference kernel),
 Theorem `thm:smallr` (the threshold `r_0 = 1/64` on `lambda in [3/10,3]` for all `R >= 0`
 and the exact jump-cliff onset tie), Theorem `thm:d2` (the second-variation operator and the
 local strict maximality criterion) and Corollary `cor:d2cert` (its certified positivity on

@@ -9,14 +9,34 @@ supplement records under `records/` (the Version 2 record is `records/einstein-o
 - TeX engine: `tectonic` (Tectonic 0.17.0, XeTeX class), no other
   tool required; the bibliography is run by Tectonic itself.
 - Reproducible build timestamp: `SOURCE_DATE_EPOCH=1795132800`.
-- Files: `main.tex` (source), `refs.bib` (bibliography), `main.pdf` (26 pages), `CLAIMS.md`
-  (statement to source map). No figures, no external assets, no data files are read at
-  build time.
+- Files: `main.tex` (source), `refs.bib` (bibliography), `main.pdf` (28 pages), the vector
+  figures in `paper/figures/`, and `CLAIMS.md` (statement-to-source map). The two figure
+  PDFs are bundled under `paper/figures/`; no external data files are read at build time.
 - The released Version 1 manuscript has sha256
   `3e18408a59fc3f8c2c42ed257d3638fb874ec67f6eea03c7aedba287ea8f8d9e`; it is the archived
   preprint artifact of Version 1, not a file of this tree and not an input to the build.
 
-## Bytes at this build (Version 2)
+## Unpublished readable-revision candidate
+
+This local candidate is not the public Version 2 artifact identified by the DOIs above.
+It was built from the repository root with Tectonic 0.17.0 and
+`SOURCE_DATE_EPOCH=1795132800`:
+
+    tectonic -X compile paper/main.tex --keep-logs --outdir <tmp>
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `paper/main.tex` | 110699 | `b4aa7321621e496a9a6e08c406da841a532e1817414d1731345a09e054481a1d` |
+| `paper/refs.bib` | 3895 | `9d56e7292d499f044b6eaf12df61ea7aec5cf216b2f2995b873a1667f4264cd2` |
+| `paper/main.pdf` | 321495 | `78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41` |
+
+The public Version 2 PDF had 26 pages; this candidate has 28. Tectonic exited 0;
+the LaTeX log contains no overfull boxes, underfull boxes, undefined references or
+LaTeX warnings. Tectonic also reported duplicate PDF object names for table and figure
+destinations in its console output; these did not appear as LaTeX log warnings.
+
+
+## Public Version 2 bytes (unchanged)
 
 | File | sha256 |
 |---|---|
@@ -50,8 +70,8 @@ the final bytes. Result on the final bytes:
 | Underfull boxes | `0` |
 | Undefined references or citations | `0` |
 | LaTeX warnings of any kind | none beyond the Fontconfig notice of the local Tectonic install (`Cannot load default config file`), which does not affect output |
-| Page count | `26` |
-| Tables | seven, numbered 1 to 7 in order: counterexamples, Einstein brackets, direct cross-check, four sub-one-half counterexamples, sub-one-half anchors, realizability audit (`tab:realizable`), phase data (`tab:phase`) |
+| Page count | `28` |
+| Tables | eight, numbered 1 to 8 in order: results at a glance, counterexamples, Einstein brackets, direct cross-check, four sub-one-half counterexamples, sub-one-half anchors, realizability audit (`tab:realizable`), phase data (`tab:phase`) |
 | LaTeX warnings in the log | `0` (`grep -cE "Overfull|Underfull|Undefined|LaTeX Warning" main.log` returns `0`) |
 
 ## Text checks on the produced PDF

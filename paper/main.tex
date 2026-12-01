@@ -6,7 +6,9 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{array}
-\newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\usepackage{graphicx}
+\usepackage{float}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
 \newcommand{\kb}{k_{\mathrm B}}
 \newcommand{\Tlin}{T_{\mathrm{lin}}}
 \newcommand{\Om}{\Omega}
@@ -29,42 +31,101 @@
 \setlength{\emergencystretch}{3em}
 
 \title{The Coulomb pseudopotential and the optimality of the Einstein spectrum\\ for the linear Eliashberg ceiling}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{21 November 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We ask whether the single Einstein line still maximizes the linear pairing onset of
-isotropic Migdal--Eliashberg theory when a pairing-only Coulomb repulsion acts through a
-cutoff that is \emph{common} to every spectrum compared at fixed coupling $\lambda$ and
-spectral moment $M$. At zero repulsion the answer is yes, and the maximizing value is the
-sharp ceiling $\kb\Tlin\le C(\lambda)\sqrt M$, whose large-coupling limit is
-$C_\infty=0.18272624777232952$~\cite{univglue,anisosharp}. We show first that the ceiling value is Coulomb robust:
-the repulsion enters the folded stability form as a positive semidefinite rank-one term,
-so no spectrum at any $\muS\ge0$ exceeds $C(\lambda)\sqrt M$. The optimizer is not robust.
-Using exact rational arithmetic and two independently written verifiers we certify three
-two-line spectra that share $(\lambda,M,\muS,\omega_c)$ with the Einstein line and have a
-strictly larger linear onset, at $\muS/\lambda=2/3$, $3/4$ and $1$, with temperature
-gains of at least $2.59$, $29.09$ and $82.57$ percent. We record seven certified Einstein
-brackets, including the zero-repulsion calibration
-$C(1)\in[0.11461945,0.11461957]$. A separate section goes below one half: four further
-counterexamples, certified by a second pair of independent exact verifiers in the same two
-roles, confined to $\muS/\lambda=0.4786$ to $0.4890$ at couplings $\lambda=25.6$ to $28$,
-so that $\muS/\lambda=1/2$ is not a threshold of the model, together with a two-line
-reduction that makes every comparison two-dimensional, a realizability lemma that rules out
-fixed-$k=1$ crossings at $\muS/\lambda=1/2$ for $\lambda\ge10$, proved optimality in three
-analytic regimes, a certified small-repulsion optimality band $\muS/\lambda\le1/64$ across
-all cutoffs on $\lambda\in[3/10,3]$ with a sharp jump-cliff onset tie, a second-variation
-criterion for local strict maximality, and floating-point data locating the failure.
-Statements carry the
-labels
-\textsc{proved}, \textsc{certified}, \textsc{numerical} and \textsc{open}, which refer to
-mathematical or computational evidence and never to measurements. The bounds are on the
-model quantity $\Tlin$; no measured transition temperature is discussed.
+We study the isotropic, flat-density-of-states, infinite-band linearized Migdal--Eliashberg model with an even gap and a pairing-only Coulomb pseudopotential, under one strict cutoff shared by spectra compared at fixed coupling $\lambda$ and second moment $M$. For every $\muS\ge0$, the zero-repulsion Einstein ceiling $\kb\Tlin\le C(\lambda)\sqrt M$ remains an upper bound, because the repulsion adds a positive semidefinite rank-one term to the folded stability form. The Einstein line need not remain the maximizing spectrum: seven exact rational two-line witnesses, checked by independent verifiers, have strictly larger onsets at the same $(\lambda,M,\muS,\omega_c)$, three at $\muS/\lambda=2/3,3/4,1$ and four below one half at ratios from $0.478602$ to $0.489000$ and $\lambda=25.6$ to $28$. The paper also proves Einstein optimality in three analytic regimes and certifies a small-repulsion band $\muS/\lambda\le1/64$ for $\lambda\in[3/10,3]$; the full threshold curve remains numerical, and optimality elsewhere is open. These are linear instability onsets of the stated model, not measured transition temperatures or claims about a particular material.
 \end{abstract}
 
-\section{The question and its position}
+\section{Overview}\label{sec:overview}
+
+At fixed electron--phonon coupling $\lambda$ and second spectral moment $M$, a sharp ceiling bounds the linear instability onset. This paper asks whether the single-frequency Einstein spectrum still attains that ceiling after a pairing-only Coulomb pseudopotential is added under one common frequency cutoff. The answer separates value from optimizer: the ceiling remains valid, but the Einstein line is not always the maximizing spectrum.
+For a reader using an Einstein spectrum as a proxy for a more general glue spectrum, this distinction matters: the ceiling can remain a sharp value bound even when a different spectrum has a higher onset than the Einstein line.
+
+The certified examples compare spectra with the same $\lambda$, $M$, $\muS$ and $\omega_c$. The model is isotropic, has a flat density of states and an infinite band, and uses an even gap. The strict cutoff acts on both pairing indices; $\muS$ does not enter the normal self-energy. The results are mathematical bounds and linear-onset calculations for this model, not measured transition temperatures or predictions for a particular material.
+
+\subsection*{Results at a glance}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+Finding & Conditions and result & Status; location\\
+\midrule
+Value ceiling & Every spectrum, any $\muS\ge0$, fixed $(\lambda,M)$ & \textsc{proved}; Appendix~\ref{sec:dom}\\
+Einstein need not maximize & Three certified two-line examples at $\muS/\lambda=2/3,3/4,1$ & \textsc{certified}; Appendix~\ref{sec:cert}\\
+Failure below one half & Four further certified examples, with $\muS/\lambda=0.478602$ to $0.489000$ and $\lambda=25.6$ to $28$ & \textsc{certified}; Appendix~\ref{sec:half}\\
+Fixed-$k=1$ audit & $\muS/\lambda=1/2$, $\lambda\in\{10,20,25,35,50,65,152\}$ only & \textsc{certified}; Appendix~\ref{sec:half:proof}\\
+Small-repulsion band & Einstein optimal for $\lambda\in[3/10,3]$, $\muS/\lambda\le1/64$, across cutoffs & \textsc{certified}; Appendix~\ref{sec:half}\\
+Threshold boundary & Numerical phase data for the two-line family & \textsc{numerical}; Appendix~\ref{sec:half}\\
+Other positive-repulsion regimes & Global optimality beyond the proved and certified regions is unresolved & \textsc{open}; Appendix~\ref{sec:open}\\
+\bottomrule
+\end{tabular}
+\caption{The paper's main findings and their evidence class. \textsc{proved} denotes a proof in the text; \textsc{certified} denotes exact finite certificates checked by independent verifiers; \textsc{numerical} denotes floating-point evidence; \textsc{open} denotes no conclusion in either direction.}
+\label{tab:overview}
+\end{table}
+
+\subsection*{Headline statements}
+The first result says that repulsion cannot raise the model onset above the zero-repulsion Einstein ceiling.
+
+\begin{corollary}[The ceiling value is Coulomb robust]\label{cor:value}\proved
+Let $\muS\ge0$ and fix $(\lambda,M)$. Every spectrum has
+$\kb\Tlin\le C(\lambda)\sqrt M\le C_\infty\sqrt M$. In particular $q_{\rm ph}$
+is a hard upper bound for the onset of every spectrum at every $\muS\ge0$.
+\end{corollary}
+
+The second and third statements are constructive: they certify spectra whose linear onsets exceed the Einstein onset at the same parameters.
+
+\begin{theorem}[Three certified failures of Einstein optimality]\label{thm:cert}\certified
+For each of the three parameter sets of Table~\ref{tab:cex} there exists a rational
+two-line spectrum with the same $(\lambda,M,\muS,\omega_c)$ as the Einstein line, hence
+the same $\OmE=\sqrt{M/\lambda}$ and the same $R$, whose linear onset is strictly larger:
+$\kb\Tlin^{\rm mix}\ge\sqrt{q_{\rm mix}}\,\OmE/(2\pi)$ with $q_{\rm mix}>q_{\rm hi}$, where
+$[q_{\rm lo},q_{\rm hi}]$ is the certified Einstein bracket of that row.
+\end{theorem}
+
+\noindent\emph{Certificate sketch.} For each row, a finite rational witness proves instability of the mixed spectrum at $q_{\rm mix}$, while a certified hot-side bound proves Einstein stability there. The resulting temperature gains are lower bounds. Appendices~\ref{sec:cert} and~\ref{sec:half:cert} give the examples; Appendix~\ref{sec:half:proof} records their verification and scope.
+
+\begin{theorem}[Four certified failures of Einstein optimality below one half]
+\label{thm:half}\certified
+For each of the four parameter sets of Table~\ref{tab:half} there exists a rational
+two-line spectrum with the same $(\lambda,M,\muS,\omega_c)$ as the Einstein line, hence
+the same $\OmE=\sqrt{M/\lambda}$ and the same $R$, whose linear onset is strictly larger:
+$\kb\Tlin^{\rm mix}\ge\sqrt{q_{\rm mix}}\,\OmE/(2\pi)$ with $q_{\rm mix}>q_{\rm hi}$,
+where $[q_{\rm lo},q_{\rm hi}]$ is the certified Einstein bracket of that row. The
+certified margins are $q_{\rm mix}/q_{\rm hi}\ge1.0476$, $1.0379$, $1.2171$ and $1.1893$
+in the order of the table, that is temperature gains of at least $2.353$, $1.878$,
+$10.326$ and $9.055$ percent. Every row has $\muS/\lambda<1/2$.
+\end{theorem}
+
+\noindent\emph{Why the ceiling survives.} The Coulomb term is a nonnegative rank-one addition to the folded stability form, so it cannot create an instability at a higher temperature than the zero-repulsion problem. The proof is in Appendix~\ref{sec:dom}; the detailed certificates and limitations are in Appendices~\ref{sec:cert} and~\ref{sec:half}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/spectrum-comparison.pdf}
+\caption{Schematic: the Einstein line and the E1 two-line witness are shown as discrete model spectra, not measured data. For E1 at $(\lambda,\muS)=(3,2)$, the exact masses are $590/599$ at $u=1/10$ and $9/599$ at $u=60$; the six-decimal table entries are rounded displays. Here $u=\omega^2/\Omega_E^2$, and the vertical axis is probability mass, not a spectral density. Source data: \texttt{paper/main.tex}, Table~\ref{tab:cex}.}
+\label{fig:spectrum}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/certified-gains.pdf}
+\caption{Bars plot the tabled lower bounds $\sqrt{q_{\rm mix}/q_{\rm hi}}-1$ on the linear-onset temperature gain at fixed $(\lambda,M,\muS,\omega_c)$, not exact gains or measurements. Parameters $(\lambda,\muS/\lambda,R^2)$ are E1 $(3,2/3,9/4)$, E2 $(2,3/4,4)$, E3 $(4,1,4)$, then $(25.6,0.478602,11.3)$, $(26,0.480000,10.6)$, $(27,0.484815,12.6)$ and $(28,0.489000,12.4)$. Source data: \texttt{paper/main.tex}, Tables~\ref{tab:cex} and~\ref{tab:half}.}
+\label{fig:gains}
+\end{figure}
+
+\appendix
+
+\section{Background and question}
 
 For a fixed coupling $\lambda$ and a fixed second spectral moment $M$ of the
 electron-phonon glue, linear Migdal--Eliashberg theory has a ceiling: the linear onset
@@ -102,9 +163,9 @@ onset above the zero-repulsion Einstein value $C(\lambda)\sqrt M$
 \item \emph{The optimizer does not.} Above $\muS/\lambda=1/2$ there are two-line spectra
 with the same $(\lambda,M,\muS,\omega_c)$ as Einstein whose linear onset is strictly
 larger. Three such instances, at $\muS/\lambda=2/3$, $3/4$ and $1$, are certified in
-Section~\ref{sec:cert} with exact rational witnesses and two independent verifiers, with
+Appendix~\ref{sec:cert} with exact rational witnesses and two independent verifiers, with
 gains of at least $2.59$, $29.09$ and $82.57$ percent in temperature. Below one half the
-failure persists but only in a narrow window of extreme coupling: Section~\ref{sec:half}
+failure persists but only in a narrow window of extreme coupling: Appendix~\ref{sec:half}
 certifies four further instances down to $\muS/\lambda=0.4786$, all of them at
 $\lambda=25.6$ to $28$, proves that Einstein is optimal in three analytic regimes, and
 certifies an explicit small-repulsion optimality band $\muS/\lambda\le1/64$ on
@@ -116,36 +177,29 @@ is. A user of the ceiling who assumes that the single line is the worst case at 
 $(\lambda,M)$ is safe in value and unsafe in spectrum once the pseudopotential is large
 relative to the coupling.
 
-Section~\ref{sec:model} fixes the model, Section~\ref{sec:reduce} the reduction to three
-parameters, Section~\ref{sec:dom} the Einstein dominance that holds at $\muS=0$ and its
-failure at $\muS>0$, Section~\ref{sec:cert} the certified counterexamples and the
-certification method, Section~\ref{sec:brackets} the certified brackets and the
-zero-repulsion calibration, Section~\ref{sec:num} the direct-discretization cross-check,
-Section~\ref{sec:half} the counterexamples below one half with the regimes in which
-Einstein is proved optimal there, Section~\ref{sec:not} what is not claimed, and
-Section~\ref{sec:open} the open problems.
+The technical appendices fix the model (Appendix~\ref{sec:model}), develop the reduction to three parameters (Appendix~\ref{sec:reduce}), prove Einstein dominance at $\muS=0$ and analyze its failure at $\muS>0$ (Appendix~\ref{sec:dom}), give the certified counterexamples and brackets (Appendices~\ref{sec:cert} and~\ref{sec:brackets}), and report the direct-discretization cross-check (Appendix~\ref{sec:num}). Appendix~\ref{sec:half} treats the below-half examples, analytic regimes and numerical phase data; Appendices~\ref{sec:not} and~\ref{sec:open} state the scope and open problems.
 
 Throughout, a statement labelled \textsc{proved} has a proof in the text;
 \textsc{certified} means that a finite exact-arithmetic certificate has been checked by
 two independently written verifiers; \textsc{numerical} means floating-point evidence
 only; \textsc{open} means not established in either direction.
 
-\emph{Changes in version 2.} This version extends Section~\ref{sec:half} of Version~1
+\emph{Changes in version 2.} This version extends Appendix~\ref{sec:half} of Version~1
 (\DOI{10.5281/zenodo.24409773}; replay supplement \DOI{10.5281/zenodo.24409779}) and
 corrects the single-mode mask attribution in its numerical phase table. It is not a
 retraction: no \textsc{proved} theorem and no \textsc{certified} counterexample or bracket
-table of Version~1 changes. Section~\ref{sec:half:proof} adds a realizability lemma for
+table of Version~1 changes. Appendix~\ref{sec:half:proof} adds a realizability lemma for
 fixed-$k$ crossings under a common cutoff (Lemma~\ref{lem:realizable}, \textsc{proved})
-and certifies that at $\muS/\lambda=1/2$ the single-mode crossing $k=1$ is unrealizable
-under any common cutoff for $\lambda\ge10$ because the $k=0$ crossing occurs at a strictly
-lower temperature than $9\,q_E^{(1)}$ (Corollary~\ref{cor:unrealizable},
-\textsc{certified}). Accordingly, item~(3) of Section~\ref{sec:half:num} and
+and certifies the nonrealizability of fixed-$k=1$ crossings under a common cutoff at
+$\muS/\lambda=1/2$ for the seven couplings $\lambda\in\{10,20,25,35,50,65,152\}$. The
+certified ordering is $9q_E^{(1)}<9q_1^{\rm hot}<q_0^{\rm cold}<q_{\rm ph}$ at those couplings
+(Corollary~\ref{cor:unrealizable}, \textsc{certified}); this is not a claim for every $\lambda\ge10$.
+Accordingly, item~(3) of Appendix~\ref{sec:half:num} and
 Table~\ref{tab:phase} now distinguish fixed-$k=1$ matrix crossings from common-cutoff
 realizable crossings and record the lowest realizable mask count ($k=2$ at $\lambda=10$
-and $k=5$ at $\lambda\in\{20,35,50\}$). Section~\ref{sec:half:proof} also adds a two-line
-difference decomposition (Lemma~\ref{lem:gb}, \textsc{proved}), certifies an explicit
+and $k=5$ at $\lambda\in\{20,35,50\}$). Appendix~\ref{sec:half:proof} also adds a two-line
 small-repulsion band $\muS/\lambda\le1/64$ on $\lambda\in[3/10,3]$ across all $R>0$
-together with a sharp jump-cliff onset tie at $4R^2=(2k+1)^2q_{\rm lin}(\delta_1)$
+together with a sharp jump-cliff onset tie at $4R^2\allowbreak =(2k+1)^2\allowbreak q_{\rm lin}(\delta_1)$
 (Theorem~\ref{thm:smallr}, \textsc{certified}), and establishes a second-variation
 criterion for local strict maximality near the Einstein line
 (Theorem~\ref{thm:d2}, \textsc{proved}) together with its certified operator-positivity
@@ -324,12 +378,7 @@ Immediate from \eqref{eq:form}, since $c_n$ enters only through the pairing kern
 normal diagonal is $\muS$-independent.
 \end{proof}
 
-\begin{corollary}[The ceiling value is Coulomb robust]\label{cor:value}\proved
-Let $\muS\ge0$ and fix $(\lambda,M)$. Every spectrum has
-$\kb\Tlin\le C(\lambda)\sqrt M\le C_\infty\sqrt M$. In particular $q_{\rm ph}$
-is a hard upper bound for the onset of every spectrum at every $\muS\ge0$.
-\end{corollary}
-\begin{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:value}]
 By \eqref{eq:rank}, $\Fcal\succeq\Fcal_0$ at $\muS\ge0$, so a temperature at which the
 repulsive form has a negative direction is a temperature at which the zero-repulsion form
 has one. The zero-repulsion onset of every spectrum is at most the Einstein
@@ -365,7 +414,7 @@ $(\sum_{i<k}h_i)^2$. The Einstein instability at its crossing is spread over the
 near zone, so it collects the whole penalty; the mixture's instability is carried by a
 narrow set of folds just outside the mask, which collects much less. Beyond a threshold
 ratio $\muS/\lambda$ the trade reverses and the mixture becomes the more unstable
-spectrum. Section~\ref{sec:cert} exhibits the reversal as an exact certificate for three
+spectrum. Appendix~\ref{sec:cert} exhibits the reversal as an exact certificate for three
 choices of the ratio.
 \end{remark}
 
@@ -378,7 +427,7 @@ effectively than the mixture's.
 
 \subsection{Two regimes where the repulsion cannot disturb the optimum}
 
-The failure described in the next section needs both a mask wide enough to compete with
+The failure described in the next appendix needs both a mask wide enough to compete with
 the near zone and a ratio $\muS/\lambda$ large enough to make the rank-one term bite. Each
 requirement can be removed on its own, and both removals are one-line computations, so
 they are recorded here as observations rather than as separate results.
@@ -392,7 +441,7 @@ which is strictly below $q_{\rm ph}$ for every non-Einstein spectrum, while on t
 open interval $(4R^2,q_{\rm ph}(\lambda))$ the mask is still empty, so $\Fcal=\Fcal_0$ and
 the Einstein form remains indefinite arbitrarily close to $q_{\rm ph}(\lambda)$.
 Hence at such $R$ the Einstein line strictly maximizes the onset for every $\muS\ge0$, and
-the counterexamples of Section~\ref{sec:cert} require a mask that is still alive at the
+the counterexamples of Appendix~\ref{sec:cert} require a mask that is still alive at the
 crossing.
 
 \emph{Parameter-free stability at large $q$.} For a spectrum whose transfers are written
@@ -422,13 +471,6 @@ live in that interior.
 
 \section{Certified counterexamples above one half}\label{sec:cert}
 
-\begin{theorem}[Three certified failures of Einstein optimality]\label{thm:cert}\certified
-For each of the three parameter sets of Table~\ref{tab:cex} there exists a rational
-two-line spectrum with the same $(\lambda,M,\muS,\omega_c)$ as the Einstein line, hence
-the same $\OmE=\sqrt{M/\lambda}$ and the same $R$, whose linear onset is strictly larger:
-$\kb\Tlin^{\rm mix}\ge\sqrt{q_{\rm mix}}\,\OmE/(2\pi)$ with $q_{\rm mix}>q_{\rm hi}$, where
-$[q_{\rm lo},q_{\rm hi}]$ is the certified Einstein bracket of that row.
-\end{theorem}
 
 \begin{table*}[t]
 \centering
@@ -559,7 +601,7 @@ the mutants refuse with the intended messages and no control broke.
 \section{Certified brackets and the zero-repulsion calibration}\label{sec:brackets}
 
 Table~\ref{tab:brackets} records the seven Einstein brackets certified in this work: the
-three reference brackets of Section~\ref{sec:cert} and four further instances at or below
+three reference brackets of Appendix~\ref{sec:cert} and four further instances at or below
 $\muS/\lambda=1/2$. Each row carries a cold witness at $q_{\rm lo}$, a hot certificate on
 the interval shown, and a coefficient bracket. A certified Einstein bracket is a statement
 about the Einstein line only. It is not a statement of optimality: only the rows of
@@ -652,7 +694,7 @@ E3 & $0.00025806035$ & $0.0256$ & $9.96$\\
 \end{tabular}
 \caption{Float64 onsets in the direct full-line discretization (\textsc{numerical}). Doubling
 the band from $|n|\le240$ to $|n|\le480$ shifts the largest eigenvalue by at most
-$6.4\times10^{-5}$ and flips no sign. The certified chain of Section~\ref{sec:cert} does not
+the certified chain of Appendix~\ref{sec:cert} does not
 depend on this table.}
 \label{tab:direct}
 \end{table}
@@ -663,29 +705,29 @@ at the lower end of the Einstein bracket: at $q=0.308$ the Einstein form has lar
 eigenvalue $1.0032$ against $0.1817$ for the mixture, and at $q=0.0112$ it has $1.0058$
 against $0.4133$. In the zero-repulsion comparison, where the Einstein line is provably
 optimal, the mixture is on the stable side by a wide margin. The reversal of
-Section~\ref{sec:cert} is therefore a property of the repulsion and not of the mixture.
+Appendix~\ref{sec:cert} is therefore a property of the repulsion and not of the mixture.
 
 \section{Below one half: certified counterexamples, analytic regimes,
 and numerical phase data}\label{sec:half}
 
-The instances of Sections~\ref{sec:cert} and~\ref{sec:brackets} sit at
+The instances of Appendices~\ref{sec:cert} and~\ref{sec:brackets} sit at
 $\muS/\lambda\in\{2/3,3/4,1\}$. The natural next question is where the failure of Einstein
 optimality begins, and whether $\muS/\lambda=1/2$ is a threshold. It is not, but below one
-half the failure requires a coupling that is itself numerically located. This section
-proceeds in three steps. Section~\ref{sec:half:cert} certifies four counterexamples
-strictly below one half. Section~\ref{sec:half:proof} proves and certifies the analytic
+half the failure requires a coupling that is itself numerically located. Appendix~\ref{sec:half}
+proceeds in three steps. Subsection~\ref{sec:half:cert} certifies four counterexamples
+strictly below one half. Subsection~\ref{sec:half:proof} proves and certifies the analytic
 and computer-assisted statements that bound the failure: a two-line reduction at fixed
 mask, exact optimality whenever the mask is empty at the crossing, the resulting
 large-coupling regime, the single-mode regime with its sharp hypothesis, a parameter-free
 positivity bound above $q=4\lambda$ that closes the hot side of every certificate here
 without computation, a realizability lemma for fixed-$k$ crossings with a certified exclusion
-of $k=1$ at $\muS/\lambda=1/2$ for $\lambda\ge10$, a two-line difference decomposition and
+of $k=1$ at $\muS/\lambda=1/2$ for the seven couplings $\lambda\in\{10,20,25,35,50,65,152\}$,
 a certified small-repulsion optimality band $\muS/\lambda\le1/64$ on $\lambda\in[3/10,3]$
 with a sharp jump-cliff onset tie, and a second-variation criterion for local strict
-maximality. Section~\ref{sec:half:num} records where the certified failure stops; that
+maximality. Subsection~\ref{sec:half:num} records where the certified failure stops; that
 part is \textsc{numerical} and carries no certificate and no proof.
 
-Throughout this section $p\in\mathcal P_1=\{$probability measures on $(0,\infty)$ with
+Throughout this appendix $p\in\mathcal P_1=\{$probability measures on $(0,\infty)$ with
 $\int dp=\int u\,dp=1\}$, $\Fcal_p^{(k)}(q)$ is the form \eqref{eq:form} built from the
 transfers $a_r=a_r(q;p)$ and the mask count $k=k(q,R)$ of \eqref{eq:mask}, $\mathcal D_0$
 is the set of finitely supported $h$, and $q_E=q_E(\lambda,\muS,R)$ is the Einstein onset
@@ -695,17 +737,6 @@ with \eqref{eq:ceiling}.
 
 \subsection{Four certified counterexamples below one half}\label{sec:half:cert}
 
-\begin{theorem}[Four certified failures of Einstein optimality below one half]
-\label{thm:half}\certified
-For each of the four parameter sets of Table~\ref{tab:half} there exists a rational
-two-line spectrum with the same $(\lambda,M,\muS,\omega_c)$ as the Einstein line, hence
-the same $\OmE=\sqrt{M/\lambda}$ and the same $R$, whose linear onset is strictly larger:
-$\kb\Tlin^{\rm mix}\ge\sqrt{q_{\rm mix}}\,\OmE/(2\pi)$ with $q_{\rm mix}>q_{\rm hi}$,
-where $[q_{\rm lo},q_{\rm hi}]$ is the certified Einstein bracket of that row. The
-certified margins are $q_{\rm mix}/q_{\rm hi}\ge1.0476$, $1.0379$, $1.2171$ and $1.1893$
-in the order of the table, that is temperature gains of at least $2.353$, $1.878$,
-$10.326$ and $9.055$ percent. Every row has $\muS/\lambda<1/2$.
-\end{theorem}
 
 \begin{table}[t]
 \centering
@@ -737,7 +768,7 @@ small weight sits at a stiff mode $u_2\in\{20000,10000,2000,1000\}$. Einstein br
 coefficients have the same meaning as in Table~\ref{tab:brackets}, the gain column is the
 lower bound $\sqrt{q_{\rm mix}/q_{\rm hi}}-1$ on the temperature gain, and the last column
 is the float64 ratio $\Tlin^{\rm mix}/\Tlin^{\rm E}$ of the direct discretization of
-Section~\ref{sec:num} (\textsc{numerical}).}
+Appendix~\ref{sec:num} (\textsc{numerical}).}
 \label{tab:half}
 \end{table}
 
@@ -754,7 +785,7 @@ weights, and never uses Lemma~\ref{lem:laplace}; the two agree only if the foldi
 mask are both implemented correctly.
 \emph{Hot side.} On $[q_{\rm hi},4\lambda)$, split at every exact mask jump
 $q=4R^2/(2\kappa-1)^2$, the Einstein form is certified strictly positive by the signed
-enclosure of Section~\ref{sec:cert}, with integer scale $2^{30}$ and head $n=240$ in the
+enclosure of Appendix~\ref{sec:cert}, with integer scale $2^{30}$ and head $n=240$ in the
 first verifier and integer scale $2^{22}$ and head $m=200$ in the second; the infinite tail
 is eliminated in the first verifier by an exact rational far-tail bound, and in the second
 by a per-row bound on the tail together with an exact residual and strict diagonal
@@ -799,7 +830,7 @@ $-7.708\times10^{9}$ on the integer scale, and must now be refused. A self-test
 recomputes the entries of the head enclosure in exact rational arithmetic on six windows
 and three interior points each, which is 720\,000 exact rational entry comparisons,
 together with eighteen exact quadratic-form comparisons of the radius penalty and the
-per-row tail gaps. All twenty-one recorded commands of this section return their stated
+All twenty-one recorded commands for this certification return their stated
 exit codes, each refusal with a message naming the statement it refuses and each base run
 at zero.
 \end{proof}
@@ -811,7 +842,7 @@ $\muS/\lambda=1/2$ is not the boundary of the failure region, and no statement o
 The same two verifiers also certify four Einstein reference brackets at
 $\muS/\lambda\le1/2$, collected in Table~\ref{tab:anchors}. They are brackets of the
 Einstein onset, not optimality statements, and they pin the sub-one-half chain to the
-zero-repulsion values of Section~\ref{sec:brackets}.
+zero-repulsion values of Appendix~\ref{sec:brackets}.
 
 \begin{table}[t]
 \centering
@@ -842,7 +873,7 @@ optimality claim.}
 
 The four certificates stand on their own, and the results below explain why they are
 possible and where they cannot be. The first reduces every comparison at fixed mask to a
-two-line spectrum, so the scan of Section~\ref{sec:half:num} is not a restriction. The
+two-line spectrum, so the scan of Subsection~\ref{sec:half:num} is not a restriction. The
 next four delimit analytic regimes in which the repulsion provably cannot disturb the
 Einstein optimum, and the remaining five establish common-cutoff realizability, an
 explicit small-repulsion optimality band across all cutoffs on $\lambda\in[3/10,3]$, and a
@@ -881,7 +912,7 @@ both expressions in \eqref{eq:Lj}. Support on $\{0,\dots,n-1\}$ makes every term
 \eqref{eq:Lj} vanish for $j\ge2n$, and \eqref{eq:finite} extends to the whole form domain
 by continuity with $\sum_j a_j(q;p)<\infty$. The identity is also recomputed in exact
 rational arithmetic on random spectra by the structural checker of
-Section~\ref{sec:half:cert}.
+Subsection~\ref{sec:half:cert}.
 \end{proof}
 
 \begin{theorem}[Two-line reduction at fixed mask and repulsion]\label{thm:twodelta}\proved
@@ -916,7 +947,7 @@ $\mathcal P_1^{(2)}\subset\mathcal P_1$, gives the two-sided equality.
 \end{proof}
 
 Theorem~\ref{thm:twodelta} is why every comparison in this paper, including the scans of
-Section~\ref{sec:half:num}, may be carried out inside the two-line family: at fixed $q$,
+Subsection~\ref{sec:half:num}, may be carried out inside the two-line family: at fixed $q$,
 $k$ and $\muS$ no spectrum whatever improves on the best two-line spectrum.
 
 \begin{theorem}[Exact optimality when the mask is empty at the crossing]
@@ -970,7 +1001,7 @@ $\langle v_\varepsilon,\Fcal_{\delta_1}^{(0)}(q_*)v_\varepsilon\rangle
 $\lambda_{\min}(\Fcal_{\delta_1}^{(0)}(q_*))<0$ and
 $q_{\rm ph}(\lambda)>q_*=\lambda-1\ge4R^2$. Theorem~\ref{thm:nomask} then gives the
 claim. The trial-vector statement is verified in exact rational arithmetic by the
-structural checker of Section~\ref{sec:half:cert}.
+structural checker of Subsection~\ref{sec:half:cert}.
 \end{proof}
 
 \begin{theorem}[Single-mode mask: cone monotonicity and its sharp failure]
@@ -1062,7 +1093,7 @@ arithmetic by the structural checker.
 \end{proof}
 
 Theorem~\ref{thm:asym} is why the certificates of this section and of
-Section~\ref{sec:cert} need a hot cover only on a bounded interval, and it holds for every
+Appendix~\ref{sec:cert} need a hot cover only on a bounded interval, and it holds for every
 spectrum, every mask and every $\muS$ without computation.
 
 A fixed-$k$ scan treats $k$ as an independent parameter, whereas a common cutoff $R$ sets
@@ -1143,6 +1174,8 @@ $4R^2\ge q_{\rm ph}(\lambda)$. Condition (ii)(c) holds because $k(q',R)\le k-1$ 
 $q'\ge4R^2/(2k-1)^2$. Part (iii) follows by combining $4R^2\ge q_{\rm ph}(\lambda)$ with
 \eqref{eq:realizable}.
 \end{proof}
+
+The certified claim below covers only the seven listed couplings; it makes no claim for every $\lambda\ge10$.
 
 \begin{corollary}[Unrealizability of fixed-$k=1$ crossings at $\muS/\lambda=1/2$ for $\lambda\ge10$]
 \label{cor:unrealizable}\certified
@@ -1457,7 +1490,7 @@ $\lambda\in[25.55,34.0]$ with $\omega_c/\OmE\in[3.2,3.6]$ and mask count $k=5$, 
 $r_*$ dips strictly below one half, to $r_{\min}\approx0.4785$ at
 $\lambda\approx25.58$ and $\omega_c/\OmE\approx3.36$. The four certified rows of Table~\ref{tab:half} sit in this
 window, at $\lambda\in\{25.6,26,27,28\}$ and $\muS/\lambda\in[0.478602,0.489]$. The
-mechanism is an extreme form of the warm interval of Section~\ref{sec:cert}: at
+mechanism is an extreme form of the warm interval of Appendix~\ref{sec:cert}: at
 $\lambda=26$ the $k=5$ Coulomb penalty lifts the Einstein eigenvalue above zero on a narrow
 island $q\in[0.501,0.5234]$ below the mask jump at $q=4R^2/81=0.523457$, while the
 mixture is unstable at $q=0.52$ inside that island; the jump to $k=4$ then truncates the
@@ -1522,7 +1555,7 @@ do not bound it.}
 \end{table}
 
 Two further numbers connect the certified rows to floating point. Running the direct
-discretization of Section~\ref{sec:num} on folded windows of $300$ and $600$ Matsubara
+discretization of Appendix~\ref{sec:num} on folded windows of $300$ and $600$ Matsubara
 folds, and on the unfolded full line, gives $\Tlin^{\rm mix}/\Tlin^{\rm E}=1.03295$,
 $1.02446$, $1.16047$ and $1.18148$ for the four rows of Table~\ref{tab:half}, stable to
 seven significant figures under the window doubling, and every one of them exceeds the
@@ -1532,7 +1565,7 @@ The four Einstein anchors of Table~\ref{tab:anchors} lie below the zero-repulsio
 at the same coupling, as they must, since a positive pseudopotential can only subtract
 from the pairing scale.
 
-The proved and certified content of this section is therefore the following and nothing
+The proved and certified content of this appendix is therefore the following and nothing
 more: at $\lambda\in\{25.6,26,27,28\}$ with the cutoffs and small pseudopotentials of
 Table~\ref{tab:half}, Einstein is beaten; at the four parameter sets of
 Table~\ref{tab:anchors}, the Einstein onset lies inside the stated bracket; and
@@ -1550,8 +1583,8 @@ about a material, about an exact many-body transition, or about the full Coulomb
 interaction. $\Tlin$ is a supremum over unstable temperatures of the linearized form, not
 a root of a nonlinear gap equation and not a measured $\kb T_c$.
 \item The counterexamples are kernel-level statements. The three certified ones of
-Section~\ref{sec:cert} have $\muS\in\{1.5,2,4\}$ and $\muS/\lambda\ge2/3$, and the four of
-Section~\ref{sec:half} have $\muS\approx12.3$ to $13.7$ with $\muS/\lambda\approx0.48$ at
+Appendix~\ref{sec:cert} have $\muS\in\{1.5,2,4\}$ and $\muS/\lambda\ge2/3$, and the four of
+Appendix~\ref{sec:half} have $\muS\approx12.3$ to $13.7$ with $\muS/\lambda\approx0.48$ at
 $\lambda=25.6$ to $28$, where the mixture places a weight of order $10^{-6}$ to $10^{-4}$
 at a mode $32$ to $141$ times $\OmE$ and the mechanism relies on the sharp step of the
 mask at a Matsubara fold. Both properties put those four instances far from any physical
@@ -1573,9 +1606,9 @@ certified answers above and below one half.
 subtracted kernel, or a frequency-dependent pseudopotential is outside this model and can
 change the rank-one structure of Proposition~\ref{prop:rank}, which is what both
 Corollary~\ref{cor:value} and the mechanism of Remark~\ref{rem:mech} rest on.
-\item Section~\ref{sec:half} is split. Its four counterexamples and four Einstein anchors
+Appendix~\ref{sec:half} is split. Its four counterexamples and four Einstein anchors
 are certified by its second pair of exact verifiers, in the same two roles as
-Section~\ref{sec:cert}; Corollary~\ref{cor:unrealizable}, Theorem~\ref{thm:smallr} and
+Appendix~\ref{sec:cert}; Corollary~\ref{cor:unrealizable}, Theorem~\ref{thm:smallr} and
 Corollary~\ref{cor:d2cert} are certified by a third pair of
 independent exact verifiers; and its analytic lemmas and theorems are proved, with the one
 dependency of Theorem~\ref{thm:nomask} on the zero-repulsion theorem written into its
@@ -1596,7 +1629,7 @@ crossing (Theorem~\ref{thm:nomask}), for $\lambda\ge4R^2+1$
 with $\muS/\lambda\le1/2$ (Theorem~\ref{thm:cone}), and across all cutoffs $R>0$ and all
 active masks for $\muS/\lambda\le1/64$ on the compact coupling range $\lambda\in[3/10,3]$
 (Theorem~\ref{thm:smallr}); and it fails, certified, in the $k=5$ window of
-Section~\ref{sec:half:cert}. In every configuration tested with $\muS/\lambda\le1/2$,
+Subsection~\ref{sec:half:cert}. In every configuration tested with $\muS/\lambda\le1/2$,
 $\lambda<25.55$ and any mask width, it is not beaten. What remains open is extending the
 small-repulsion band $r_0>0$ uniformly as $\lambda\to0^+$ and $\lambda\to\infty$ and
 closing the gap between $\muS/\lambda=1/64$ and $\muS/\lambda=1/2$ for $\lambda<25.55$.
@@ -1644,7 +1677,7 @@ verifiers in exact rational and exact integer arithmetic, the fixture list of ex
 rational spectra with their Einstein brackets and coefficient brackets, the stored
 certificate records with their box counts and receipts, the nine mutant controls with
 their expected refusals, and the two regression modes described in
-Section~\ref{sec:cert}. The chain of Section~\ref{sec:half} is reproduced by its own pair
+Appendix~\ref{sec:cert}. The chain of Appendix~\ref{sec:half} is reproduced by its own pair
 of verifiers in the same two roles, with an exact structural checker beside them: the four
 sub-one-half counterexamples and the
 four Einstein anchors are certified in exact arithmetic on both the folded and the unfolded
@@ -1655,9 +1688,9 @@ Corollary~\ref{cor:d2cert} are reproduced by a third pair of independently writt
 verifiers in the same two roles, together with the certificate generator, the stored
 rational brackets and slab covers, and fourteen guarded mutant controls with their expected
 refusals ($8$ in the primary verifier and $6$ in the independent verifier). The threshold
-curve and the phase table of Section~\ref{sec:half:num} come
+curve and the phase table of Subsection~\ref{sec:half:num} come
 from a separate float64 scan and are labelled as numerical. The
-direct-discretization cross-check of Section~\ref{sec:num} is a float64 program and is part
+direct-discretization cross-check of Appendix~\ref{sec:num} is a float64 program and is part
 of the supplement as a numerical sanity check; it is not part of any proof. No external
 data set is used anywhere in this work, and no measured transition temperature is
 introduced at any point.

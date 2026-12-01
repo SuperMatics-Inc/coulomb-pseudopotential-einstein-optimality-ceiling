@@ -5,7 +5,7 @@ permissions:
 env:
   PYTHON_VERSION: '3.12'
   DEPS: 'numpy==2.5.5 scipy==1.18.1 mpmath==1.3.0 sympy==1.14.0'
-  PDF_SHA256: '9d3bd9975260cc255a6f1b30dd56d018ae6e5afbaaa6b4cee5c24f5387a3bb55'
+  PDF_SHA256: '78de42fa0a61adb4afb7de265ea3de9d4bff01a42bc9a2a57b10bf7b686fbb41'
 jobs:
   tree:
     runs-on: ubuntu-latest
@@ -26,21 +26,22 @@ jobs:
           # Policy scratch files live outside the tree so the untracked-file check stays honest.
           P=$(mktemp -d)
           git ls-files > "$P/tracked.txt"
-          # Root carries only the release documents, the workflow and the manifest pair.
+          # Root carries release documents, the readability record, workflow and manifest pair.
           cat > "$P/allowed-root.txt" <<'EOF'
           .gitattributes
           .github/replay.sh
           .github/workflows/ci.yml
           ADMITTED.sha256
           BUILD.md
+          CHANGES-READABLE.md
           CITATION.cff
           CLAIMS.md
           LICENSE
           MANIFEST.sha256
           README.md
           EOF
-          # paper/ carries the manuscript sources and the released PDF, nothing else.
-          printf 'paper/main.tex\npaper/main.pdf\npaper/refs.bib\n' > "$P/allowed-paper.txt"
+          # paper/ carries manuscript sources, figures and the released PDF.
+          printf 'paper/main.tex\npaper/main.pdf\npaper/refs.bib\npaper/figures/generate_figures.py\npaper/figures/spectrum-comparison.pdf\npaper/figures/certified-gains.pdf\npaper/figures/certified-gains.png\n' > "$P/allowed-paper.txt"
           awk -F/ 'NF==1 || ($1==".github")' "$P/tracked.txt" | sort > "$P/root-actual.txt"
           sort "$P/allowed-root.txt" > "$P/root-allowed-sorted.txt"
           if ! diff -u "$P/root-allowed-sorted.txt" "$P/root-actual.txt"; then
@@ -60,8 +61,8 @@ jobs:
           if grep -nE '(^|/)(NOTES|PAPER-REVIEW|FIX-PAPER-REVIEW)[^/]*$' "$P/tracked.txt"; then
             echo 'release-process notes'; exit 1
           fi
-          if grep -vE '^paper/main\.pdf$' "$P/tracked.txt" | grep -nE '\.pdf$'; then
-            echo 'PDF outside paper/main.pdf'; exit 1
+          if grep -vE '^paper/main\.pdf$|^paper/figures/[^/]+\.pdf$' "$P/tracked.txt" | grep -nE '\.pdf$'; then
+            echo 'PDF outside the manuscript and its figure assets'; exit 1
           fi
           if grep -nE '(^|/)(\.env|secrets[^/]*|id_rsa[^/]*|.*\.pem)$' "$P/tracked.txt"; then
             echo 'credential file'; exit 1
@@ -173,7 +174,10 @@ jobs:
         run: |
           set -euo pipefail
           tectonic --keep-logs main.tex
-          if grep -nE 'Overfull|Underfull|Undefined|Citation.*undefined|There were undefined' main.log; then exit 1; fi
+          box_count=$(grep -Ec 'Overfull|Underfull' main.log || true)
+          printf 'Overfull and underfull box count: %s\n' "$box_count"
+          test "$box_count" -eq 0
+          if grep -nE 'Undefined|Citation.*undefined|There were undefined' main.log; then exit 1; fi
           test -s main.pdf
           sha256sum main.pdf
           echo "$PDF_SHA256  main.pdf" | sha256sum -c -
@@ -186,7 +190,7 @@ jobs:
           tr -s '[:space:]' ' ' < main.txt | grep -qF 'This preprint has not been peer reviewed.' || { echo 'peer-review sentence missing'; exit 1; }
           tr -s '[:space:]' ' ' < main.txt | grep -qF 'separate AI agents carried out the independent reviews' || { echo 'AI disclosure sentence missing'; exit 1; }
           pdfinfo main.pdf | grep -E '^Pages:' 
-          test "$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')" -eq 26
+          test "$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')" -eq 28
       - uses: actions/upload-artifact@v4
         with:
           name: coulomb-pseudopotential-einstein-optimality-paper
@@ -195,5 +199,6 @@ jobs:
             paper/main.log
             paper/main.tex
             paper/refs.bib
+            paper/figures/*
             paper/urls.txt
           if-no-files-found: error
