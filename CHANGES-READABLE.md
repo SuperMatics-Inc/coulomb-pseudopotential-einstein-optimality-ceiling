@@ -22,6 +22,13 @@ Round 3 changes no theorem-like statement, certificate or verifier. The three co
 
 The README now gives the public Version 2 location, Section 8.2. Appendix H is the location in the unpublished candidate, as mapped in `CLAIMS.md` and `BUILD.md`. The optional certificate-sketch paragraph break was not taken; the manuscript, figures and PDF are unchanged from round 3. The pinned `SOURCE_DATE_EPOCH=1795132800`, build facts and public citation metadata still apply. Both manifests and the CI README digest check pin the corrected README. No statement corrections were added in round 4.
 
+## Round 5 review fix
+
+- The certificate sketch now points to Appendix E for the three above-half examples, H.1 for the four below-half examples, and I for scope. The ceiling proof points to D. The results table points to H.1 for the four certificates, H.2 for the separate seven-coupling fixed-mask audit, and H.3 for the numerical phase scan. The reviewed paragraph layout is unchanged.
+- Checked section and appendix references against their destinations in the manuscript, README and statement map. The map distinguishes public Version 2 section numbers, candidate appendix labels and its own numbered sections. The four legacy `Section` phrases in data availability point to the corresponding appendices and are kept byte-identical with the public disclosures.
+- At 2x, only pages 2 and 3 differ from the round 4 PDF; both changed pages were inspected. The other 26 page rasters match. The results-table and certificate-sketch links land on pages with their named headings. The email and ORCID links and the disclosure text are present.
+- Compared all 20 theorem-like environments against `origin/main`: 17 match after the documented normalization, and the other three match after the recorded corrections. No new statement correction. Manuscript and README disclosures match byte for byte. No figures, certificate data, or verifiers changed.
+
 ## Figures
 
 - `paper/figures/spectrum-comparison.pdf` shows how the Einstein line and the E1 two-line witness share the first moment in normalized squared frequency $u$. The exact masses and parameters come from Table `tab:cex` in `paper/main.tex`; the spectra are model inputs, not measured data.
@@ -41,7 +48,7 @@ Round 3 keeps the candidate at 28 pages. A 2x render comparison against the revi
 
 | Artifact | Pages | Bytes | SHA-256 |
 | :-- | :-- | :-- | :-- |
-| Unpublished candidate `paper/main.pdf` | 28 | 318084 | `b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70` |
+| Unpublished candidate `paper/main.pdf` | 28 | 317898 | `051d161da2763beb3d61ec3fc25240717e0b63430ed12ae94e0e87a35ae7430f` |
 | Public Version 2 (unchanged) | 26 | 269848 | `9d3bd9975260cc255a6f1b30dd56d018ae6e5afbaaa6b4cee5c24f5387a3bb55` |
 
 CI pins the candidate hash without changing the public release identifiers. Both checksum lists cover the corrected candidate tree; neither changes the public release record.

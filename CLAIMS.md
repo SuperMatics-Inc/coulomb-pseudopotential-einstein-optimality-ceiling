@@ -5,8 +5,9 @@ This map preserves the reviewed evidence and locators for the public Version 2 p
 line references in Sections 1 to 9 and the Version 2 log index `paper/main.tex` at commit
 [`1d94d40f2b6ccddad9534cd6f4d7ff30e7eef62f`](https://github.com/SuperMatics-Inc/coulomb-pseudopotential-einstein-optimality-ceiling/blob/1d94d40f2b6ccddad9534cd6f4d7ff30e7eef62f/paper/main.tex)
 (SHA-256 `0eb17fe0de77bb723bcec2233baf3edd752e77fb0c1d6a238d6cd93d56588894`),
-not the [checked-in candidate](paper/main.tex). The earlier repair logs retain their
-historical locators. Paths under `records/` and `C-LAMBDA/` are relative to the repository root.
+not the [checked-in candidate](paper/main.tex). The delta-review table also gives public
+Version 2 locations; the other earlier repair logs retain their historical locators.
+Paths under `records/` and `C-LAMBDA/` are relative to the repository root.
 
 ### Finding the same material in the candidate
 
@@ -15,17 +16,19 @@ the statement rows. The candidate Overview (`sec:overview`) contains the evidenc
 in the caption of `tab:overview` and the headline statements `cor:value`, `thm:cert`,
 and `thm:half`. The corresponding arguments and datasets remain in the appendices.
 
-| Version 2 section in this map | Candidate section and detail labels |
+| Section in the public Version 2 paper | Candidate location and detail labels |
 | :-- | :-- |
-| 1. Model and common cutoff | Appendix B, `sec:model` |
-| 2. Structural reduction | Appendix C, `sec:reduce` |
-| 3 and 4. Dominance and positive repulsion | Appendix D, `sec:dom` |
-| 5. Certified counterexamples | Appendix E, `sec:cert`, `tab:cex` |
+| 1. The question and its position | Overview (`sec:overview`) and Appendix A (background) |
+| 2. Model and common cutoff | Appendix B, `sec:model` |
+| 3. Structural reduction | Appendix C, `sec:reduce` |
+| 4. Dominance and positive repulsion | Appendix D, `sec:dom` |
+| 5. Certified counterexamples above one half | Appendix E, `sec:cert`, `tab:cex` |
 | 6. Certified brackets and calibration | Appendix F, `sec:brackets`, `tab:brackets` |
 | 7. Direct cross-check | Appendix G, `sec:num`, `tab:direct` |
-| 8. Below one half | Appendix H: certificates `sec:half:cert`; analytic regimes `sec:half:proof`; phase data `sec:half:num`, `tab:phase` |
-| 8. Realizability, small repulsion and second variation | Appendix H: `lem:realizable`, `cor:unrealizable`, `tab:realizable`, `lem:gb`, `thm:smallr` (tie: `eq:clifftie`), `thm:d2`, `cor:d2cert` |
-| 9. Scope and open problems | Appendices I and J, `sec:not`, `sec:open` |
+| 8.1. Certified counterexamples below one half | Appendix H.1, `sec:half:cert`, `tab:half`, `tab:anchors` |
+| 8.2. Analytic regimes, realizability, small repulsion and second variation | Appendix H.2, `sec:half:proof`, `lem:realizable`, `cor:unrealizable`, `tab:realizable`, `lem:gb`, `thm:smallr` (tie: `eq:clifftie`), `thm:d2`, `cor:d2cert` |
+| 8.3. Numerical phase data | Appendix H.3, `sec:half:num`, `tab:phase` |
+| 9 and 10. Scope and open problems | Appendices I and J, `sec:not`, `sec:open` |
 
 ## 0. Label vocabulary used in the paper
 
@@ -62,7 +65,7 @@ bytes (verdict PASS WITH FIXES) and of the Version 2 manuscript, which use the s
 |---|---|---|---|
 | Flat density of states, infinite band, isotropic even linear Migdal-Eliashberg pairing; pairing-only mask `mu* c_n c_m` on both indices; no Coulomb term in `Z`; strict cutoff; `omega_c` common to every spectrum compared | `records/common-cutoff/RIGOR.md:3-27` (§1) | model definition, as reviewed | no |
 | `lambda`, `M`, `Omega_E=sqrt(M/lambda)`, `u=omega^2/Omega_E^2`, `dp=2 alpha^2F d omega/(lambda omega)` a probability measure with `int u dp = 1`; transfer weights `a_j`, `a_0=lambda`, compound Poisson structure | `records/common-cutoff/RIGOR.md:3-16` | model definition | no |
-| `mu* = mu/(1+mu ln(E_F/omega_c))` is the quantity a pairing-only subtraction stands for | classical strong-coupling normalization, as in `records/common-cutoff/RESULT.md` §1 and the cited textbooks | interpretative, not used in any bound | no |
+| `mu* = mu/(1+mu ln(E_F/omega_c))` is the quantity a pairing-only subtraction stands for | classical strong-coupling normalization, as in `records/common-cutoff/RESULT.md:107-112` (Regime map) and the cited textbooks | interpretative, not used in any bound | no |
 | Energies absolute, Matsubara frequencies `(2n+1) pi k_B T`; `k_B T_lin` is a model quantity | `records/common-cutoff/RIGOR.md:3-16` | definition | no |
 
 ## 2. Structural reduction (§`sec:reduce`, `main.tex:227-258`)
@@ -119,7 +122,7 @@ other result. Deleting them would not change any reviewed statement.
 | Paper statement | Source | Label | Provisional |
 |---|---|---|---|
 | Table `tab:brackets`, seven Einstein `q_E` brackets and `C_E` brackets, four of them at `mu*/lambda <= 1/2` | `records/common-cutoff/RESULT.md:55-60`, `records/common-cutoff/bounds.json` | CERTIFIED (`records/common-cutoff-review/REVIEW4.md:78`) | no |
-| `q_ph(lambda)` is the zero-repulsion Einstein onset of the fixed-`(lambda,M)` problem, and every spectrum is stable at `q > q_ph` (that is the ceiling statement) | definition in `main.tex:210-217`; outward six-digit upper endpoints `q_ph^hi(1) = 0.518654`, `q_ph^hi(2) = 1.77000`, `q_ph^hi(3) = 3.07270`, `q_ph^hi(4) = 4.38414`, `q_ph^hi(10) = 12.2824` computed from `C-LAMBDA/brackets.json`, as quoted in `records/common-cutoff/RIGOR.md:161-163`, `records/common-cutoff/RESULT.md:64-74`, `:225-226`, `records/common-cutoff/FIX2.md:289` | PROVED (from the reviewed zero-repulsion ceiling) | no |
+| `q_ph(lambda)` is the zero-repulsion Einstein onset of the fixed-`(lambda,M)` problem, and every spectrum is stable at `q > q_ph` (that is the ceiling statement) | definition in `main.tex:222-225`; outward six-digit upper endpoints `q_ph^hi(1) = 0.518654`, `q_ph^hi(2) = 1.77000`, `q_ph^hi(3) = 3.07270`, `q_ph^hi(4) = 4.38414`, `q_ph^hi(10) = 12.2824` computed from `C-LAMBDA/brackets.json`, as quoted in `records/common-cutoff/RIGOR.md:161-163`, `records/common-cutoff/RESULT.md:64-74`, `:225-226`, `records/common-cutoff/FIX2.md:289` | PROVED (from the reviewed zero-repulsion ceiling) | no |
 | The right endpoint of every hot interval is an outward display of the certified upper endpoint `q_ph^hi(lambda) >= q_ph(lambda)`; the certified range and Corollary `cor:value` together cover every larger `q` with no gap | `records/common-cutoff/RESULT.md:225-226`, `records/common-cutoff/FIX2.md:289`, `records/common-cutoff/RESULT.md:72-74`, `C-LAMBDA/brackets.json` (`q_numerators`, denominator `10^11`) | CERTIFIED | no |
 | Zero-repulsion calibration `C(1) in [0.11461945, 0.11461957]`, i.e. `q in [0.51865242539,0.51865346269]`, distinct from the `mu*=1/10` anchor | `records/common-cutoff/RESULT.md:64-70`, `C-LAMBDA/brackets.json` | CERTIFIED upstream (`records/common-cutoff-review/REVIEW4.md:80`) | no |
 | `mu*=1/10` anchor `C_E in [0.088327408,0.088685156]` is strictly below the zero-repulsion value | `records/common-cutoff/RESULT.md:64-70` | CERTIFIED | no |
@@ -130,7 +133,7 @@ other result. Deleting them would not change any reviewed statement.
 | Paper statement | Source | Label | Provisional |
 |---|---|---|---|
 | Table `tab:direct`: onsets `0.0083924335`, `0.00090451693`, `0.00025806035` and `T_mix/T_E = 1.21, 2.92, 9.96` | `records/common-cutoff/RESULT.md:130-134` | NUMERICAL (`records/common-cutoff-review/REVIEW4.md:82`) | no |
-| Band doubling `|n|<=240 -> |n|<=480` shifts `lambda_max` by at most `6.4e-5` and flips no sign | `records/common-cutoff/RIGOR.md:396-405` (§8 item 5/6) | NUMERICAL (`records/common-cutoff-review/REVIEW4.md:82`) | no |
+| Band doubling `|n|<=240 -> |n|<=480` shifts `lambda_max` by at most `6.4e-5` and flips no sign | `records/common-cutoff/RIGOR.md:404-407` (§8 item 5) | NUMERICAL (`records/common-cutoff-review/REVIEW4.md:82`) | no |
 | Small-`mu*` controls: Einstein `lambda_max` `1.0032` against mixture `0.1817` at `q=0.308`; `1.0058` against `0.4133` at `q=0.0112` | `records/common-cutoff/RESULT.md:135-136`, `records/common-cutoff/RIGOR.md:396-405` | NUMERICAL (`records/common-cutoff-review/REVIEW4.md:82`) | no |
 | Direct even-sector eigenvalue agrees with the folded form to `4.4e-16` on all seven instances | `records/common-cutoff/RESULT.md:137-148` | NUMERICAL | no |
 
@@ -180,8 +183,8 @@ the direct values.
 |---|---|---|---|
 | Einstein optimality is open in the interior of `mu*/lambda <= 1/2` outside the proved and certified regimes (including uniform `r_0 > 0` as `lambda -> 0` or `lambda -> infinity` and `1/64 < mu*/lambda <= 1/2` above `mu* = 1`), and one half is not a threshold | `records/mustar-half/RESULT.md:11,74-75`, `main.tex:1544-1631` | OPEN | no |
 | The exact threshold curve, its full extent, the critical coupling of the `k=5` window and the fixed-`k=1` matrix failure from `lambda=152` (which is unrealizable by any common cutoff `R>0` by Corollary `cor:unrealizable`, while its fixed-`k=1` witness at `lambda=152` is certified) are numerical | `records/mustar-half/RESULT.md:19-21,66,70,75`, `main.tex:1468-1522` | NUMERICAL / CERTIFIED | no |
-| No measured `T_c`, no material prediction, no priority claim, no claim about other Coulomb kernels | scope section of `records/common-cutoff/RIGOR.md:359-405` (§8, honest qualifications) | scope | no |
-| Rens arXiv:2611.20496 Thms 3, 4, 6 and Kondratev Prop. 1 are zero-Coulomb results and do not settle the positive-`mu*` question | `records/common-cutoff/RIGOR.md:396-405` (§8 item 6) | prior-work scope | no |
+| No measured `T_c`, no material prediction, no priority claim, no claim about other Coulomb kernels | public Section 9, items 1–2 and 4–5 (`main.tex:1544-1575`) | scope | no |
+| Rens arXiv:2611.20496 Thms 3, 4, 6 and Kondratev Prop. 1 are zero-Coulomb results and do not settle the positive-`mu*` question | `records/common-cutoff/RIGOR.md:408-410` (§8 item 6) | prior-work scope | no |
 
 ## 10. Deviations and repair log for Version 1
 
@@ -251,17 +254,20 @@ Nothing in the independent review was edited.
 
 | Item | Change | Location |
 |---|---|---|
-| D1 | the first verifier's hot head size is `n = 240`, not `m = 200`; only the second verifier uses `m = 200` (`records/mustar-half/fixtures.json`, `replay.py` head build) | `main.tex:754` |
-| D2 | the four second-verifier margins are stated to be in that verifier's `2^22`-scaled integer units with a strictly positive integer Gershgorin gap, and the rejected entrywise-bound witness states that both quadratic forms are on that same scale (`records/mustar-half/CHECKS.txt:26`) | `main.tex:770`, `main.tex:790` |
-| D3 | the Section 8.1 command count is twenty-one, not twenty (`records/mustar-half/CHECKS.txt`); only the structural checker has a combined-mutant mode, and the self-test loses its unfounded ordinal | `main.tex:782`, `main.tex:795`, `main.tex:799` |
-| D4 | the abstract attributes the sub-one-half certificates to the second pair of exact verifiers in the same two roles; Section 9 item 4 reads `above and below one half`; Theorem `thm:large` is recorded as inheriting the zero-repulsion dependency of Theorem `thm:nomask` | `main.tex:53`, `main.tex:846`, `main.tex:1576`, `main.tex:1585` |
+| D1 | the first verifier's hot head size is `n = 240`, not `m = 200`; only the second verifier uses `m = 200` (`records/mustar-half/fixtures.json`, `replay.py` head build) | Section 8.1 (`main.tex:755-760`) |
+| D2 | the four second-verifier margins are stated to be in that verifier's `2^22`-scaled integer units with a strictly positive integer Gershgorin gap, and the rejected entrywise-bound witness states that both quadratic forms are on that same scale (`records/mustar-half/CHECKS.txt:26`) | Section 8.1 (`main.tex:769-775`, `main.tex:790-794`) |
+| D3 | the Section 8.1 command count is twenty-one, not twenty (`records/mustar-half/CHECKS.txt`); only the structural checker has a combined-mutant mode, and the self-test loses its unfounded ordinal | Section 8.1 (`main.tex:783-787`, `main.tex:798-804`) |
+| D4 | the abstract attributes the sub-one-half certificates to the second pair of exact verifiers in the same two roles; Section 9 item 4 reads `above and below one half`; Theorem `thm:large` is recorded as inheriting the zero-repulsion dependency of Theorem `thm:nomask` | Abstract (`main.tex:51-53`), Section 9 item 4 (`main.tex:1568-1571`), and the dependency in Section 8.2 and Section 9 item 6 (`main.tex:849-852`, `main.tex:1580-1582`) |
 
 ## 14. Version 2 (`records/einstein-opt2/` integration)
 
 The released Version 1 manuscript has sha256
-`3e18408a59fc3f8c2c42ed257d3638fb874ec67f6eea03c7aedba287ea8f8d9e`. Version 2 adds:
+`3e18408a59fc3f8c2c42ed257d3638fb874ec67f6eea03c7aedba287ea8f8d9e`.
+The independent review of the Version 2 replay record returned `PASS WITH FIXES` (see
+Section 0 of this map). The replay-record and manuscript review findings were applied;
+the manuscript fixes are listed in Section 15 of this map. Version 2 adds:
 
-1. A "Changes in Version 2" subsection in Section 1 (`main.tex:132-152`) stating what was
+1. A "Changes in version 2" paragraph in Section 1 (`main.tex:132-152`) stating what was
    added, what was corrected in the numerical phase table, the Version 1 DOIs
    (`10.5281/zenodo.24409773` and `10.5281/zenodo.24409779`), and that no `PROVED` theorem
    or `CERTIFIED` table of Version 1 changed.
@@ -291,10 +297,10 @@ edited.
 | P1-1 | P1 | restored necessary ("only if") conditions in Lemma `lem:realizable`(a): mask-window containment `(2k-1)^2 q_E^(k) < 4R^2 <= (2k+1)^2 q_E^(k)`, non-preemption at lower masks `m in {0,...,k-1}`, and non-preemption of every competitor on `(q_lin(p), 4lambda)`; fixed the definition `k(q,R) = |{i>=0 : (2i+1)^2 q < 4R^2}|` and stated that `k(q,R)` is right-continuous in `q` and left-continuous in `R^2` | `main.tex:1074-1124` |
 | P1-2 | P1 | inserted exact `theta = (1-u_1)/(u_2-u_1) = 33333/583333` in Corollary `cor:unrealizable` (`main.tex:1158`), eliminating the `10^-9` moment violation of the decimal approximation `19999/174990` | `main.tex:1156-1163` |
 | P1-3 | P1 | restored all three hypotheses in Theorem `thm:d2` (`q_E` not a jump cliff, non-preemption of Einstein at lower masks, and non-preemption of perturbations at higher `q`), split the analytic statement `thm:d2` (`PROVED`) from the finite-certificate Corollary `cor:d2cert` (`CERTIFIED`), and added the scope note that fixed-`k` positivity at `q_E^(k)` certifies local non-degeneracy near `q_E^(k)` while global stability over all `q > q_E^(k)` is certified on the `33` slabs of Theorem `thm:smallr` | `main.tex:1309-1415`, this file §8 |
-| P1-4 | P1 | recomputed the exact crossing of `9 q_E^(1)(lambda,lambda/2) = q_ph(lambda)` (`lambda ≈ 9.85`, with `q_0^cold / (9 q_1^hot) = 122818/122229 ≈ 1.004819 > 1` certified at `lambda=10`), corrected `5.85` to `9.85`, and narrowed the `lambda=10` active-mask entry in Table `tab:phase` and Section 8.3 reading (3) to `k=2` (the lowest realizable non-empty mask count at `mu*/lambda = 1/2`) | `main.tex:137-146`, `main.tex:1444-1466`, `main.tex:1513`, `main.tex:1533` |
+| P1-4 | P1 | recomputed the crossing of `9 q_E^(1)(lambda,lambda/2) = q_ph(lambda)` (`lambda ≈ 9.85` numerically, with `q_0^cold / (9 q_1^hot) = 122818/122229 ≈ 1.004819 > 1` certified at `lambda=10`), corrected `5.85` to `9.85`, and narrowed the `lambda=10` active-mask entry in Table `tab:phase` and Section 8.3 reading (3) to `k=2` (the lowest realizable non-empty mask count at `mu*/lambda = 1/2`) | certified endpoints in `main.tex:1175`; Section 8.3 reading (3) at `main.tex:1465`; table row and caption at `main.tex:1488-1489,1514-1519` |
 | P1-5 | P1 | rewrote `records/einstein-opt2/README.md` so every theorem number (`Lemma 8.8`, `Corollary 8.9`, `Table 6`, `Lemma 8.10`, `Theorem 8.11`, `Theorem 8.12`, `Corollary 8.13`, `Table 7`), box count (`171 + 66`, `2,361`, `18 + 18`, `352 + 20 + 20`, `266 + 117`), CLI flag (`--mutants`, `--mutant <name>`, `--bounds <path>`) and mutant list (`8` in `replay.py`, `6` in `independent.py`) matches `bounds.json`, the scripts, and `main.pdf`; regenerated `records/einstein-opt2/SHA256SUMS` | `records/einstein-opt2/README.md`, `records/einstein-opt2/SHA256SUMS` |
 | P1-6 | P1 | made the supplement self-contained: the release tree carries `C-LAMBDA/`, `records/common-cutoff/` and `records/mustar-half/` verbatim from Version 1 next to the Version 2 record `records/einstein-opt2/`, so every replay command named in the paper and in the records resolves inside the tree | `C-LAMBDA/`, `records/common-cutoff/`, `records/mustar-half/`, `records/einstein-opt2/`, `MANIFEST.sha256` |
-| P2-1 | P2 | added the Version 1 DOIs (`10.5281/zenodo.24409773` and `10.5281/zenodo.24409779`) in Section 1 (`Changes in Version 2`) and the Data Availability section | `main.tex:133-135` |
+| P2-1 | P2 | added the Version 1 DOIs (`10.5281/zenodo.24409773` and `10.5281/zenodo.24409779`) in Section 1 (`Changes in version 2`) | `main.tex:133-135` |
 | P2-2 | P2 | updated Section 9 (`sec:not`) and Section 10 (`sec:open`) to reflect Version 2's proved and certified results (`lem:realizable`, `cor:unrealizable`, `lem:gb`, `thm:smallr`, `thm:d2`, `cor:d2cert`) and the settled `r_*(lambda,R) >= 1/64` lower bound on `lambda in [3/10,3]` | Sections 9 and 10 (`main.tex:1544-1631`) |
 | P2-3 | P2 | sanitized all private working-tree paths and lane names in `BUILD.md` and `CLAIMS.md` to repository-relative paths | `BUILD.md`, `CLAIMS.md` |
 | P3-1 | P3 | defined `b_{eff,2,j} = lambda(1+x+x^2)/(1+x)^3` and `b_{eff,1,j} = lambda/(1+x)^2` (with `x = q j^2`) explicitly in the proof of Theorem `thm:d2` before using them | `main.tex:1422-1426` |

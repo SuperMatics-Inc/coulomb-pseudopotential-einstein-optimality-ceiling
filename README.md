@@ -39,7 +39,7 @@ supplement <https://doi.org/10.5281/zenodo.24409779>.
 
 ## What this repository contains
 
-This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 318,084 bytes; SHA-256: `b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70`). The DOIs above identify the unchanged public Version 2 release.
+This working copy contains an unpublished readable-revision candidate in `paper/main.pdf` (28 pages, 317,898 bytes; SHA-256: `051d161da2763beb3d61ec3fc25240717e0b63430ed12ae94e0e87a35ae7430f`). The DOIs above identify the unchanged public Version 2 release.
 
 The complete replay supplement for that public version includes the exact certificates behind every certified number in the paper, proof notes, the statement-to-source map, and the independent reviews of the reviewed text. [`CLAIMS.md`](CLAIMS.md) pins the public Version 2 line references and gives stable labels for finding the corresponding results in the candidate.
 
@@ -50,8 +50,8 @@ a direct-discretization cross-check; numerical phase data; and, new in Version 2
 realizability lemma for a common cutoff with its certified `k = 1` unrealizability audit, an
 explicit small-repulsion optimality threshold with its jump-cliff onset tie, and the
 second-variation operator with its certified positivity. Each statement in the text carries
-exactly one of the labels `PROVED`, `CERTIFIED`, `NUMERICAL`, `OPEN`, defined in the public
-Version 2 abstract and in the candidate's “Results at a glance” table caption.
+exactly one of the labels `PROVED`, `CERTIFIED`, `NUMERICAL`, `OPEN`, defined in Section 1 of
+the public Version 2 paper and in the candidate's “Results at a glance” table caption.
 
 ## What changed in Version 2
 
@@ -180,7 +180,7 @@ sha256sum -c MANIFEST.sha256
   the archive proves itself without the git checkout.
 - `paper`: builds `paper/main.tex` with Tectonic at the pinned `SOURCE_DATE_EPOCH` and
   requires the rebuilt PDF to match the checked-in candidate byte for byte
-  (`b08771f9aba7ef6ea980408811338895a5c457c828d2e97b79daf45d08773c70`), with 28 pages,
+  (`051d161da2763beb3d61ec3fc25240717e0b63430ed12ae94e0e87a35ae7430f`), with 28 pages,
   no overfull or underfull boxes, no undefined reference, the ORCID link, and the PDF
   prose and disclosure checks.
 
